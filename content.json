@@ -3296,6 +3296,440 @@
       "이환": "rpg",
       "한게임 섯다&맞고": "casual",
       "Loop Hero": "rpg"
+    },
+    "gameThumbs": {
+      "리그오브레전드": {
+        "kind": "logo",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/League_of_Legends_2019_vector.svg/500px-League_of_Legends_2019_vector.svg.png"
+      },
+      "오버워치": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2357570/header.jpg"
+      },
+      "발로란트": {
+        "kind": "logo",
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Valorant_logo_-_pink_color_version.svg/500px-Valorant_logo_-_pink_color_version.svg.png"
+      },
+      "카운터스트라이크: 글로벌 오펜시브": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/header.jpg"
+      },
+      "Counter-Strike 2": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/header.jpg"
+      },
+      "좀비고등학교": {
+        "kind": "icon",
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/aa/4d/de/aa4dde41-20c3-9663-5c1c-f790322e4006/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+      },
+      "이터널 리턴": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1049590/header.jpg"
+      },
+      "V Rising": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1604030/header.jpg"
+      },
+      "Black Squad": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550650/header.jpg"
+      },
+      "톰 클랜시의 레인보우식스 시즈": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/header.jpg"
+      },
+      "THE FINALS": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2073850/header.jpg"
+      },
+      "Rust": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg"
+      },
+      "Arma 3": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/107410/header.jpg"
+      },
+      "Among Us": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/945360/header.jpg"
+      },
+      "Lethal Company": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1966720/header.jpg"
+      },
+      "PAYDAY 2": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/218620/header.jpg"
+      },
+      "Don't Starve Together": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/322330/header.jpg"
+      },
+      "Escape from Duckov": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3167020/header.jpg"
+      },
+      "Z1 Battle Royale": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/433850/header.jpg"
+      },
+      "Left 4 Dead 2": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/550/header.jpg"
+      },
+      "작혼: 리치 마작": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2739990/header.jpg"
+      },
+      "Tabletop Simulator": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/286160/header.jpg"
+      },
+      "메이플스토리": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/216150/header.jpg"
+      },
+      "배틀그라운드": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/header.jpg"
+      },
+      "Deadlock": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1422450/header.jpg"
+      },
+      "Sea of Thieves": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172620/header.jpg"
+      },
+      "콜 오브 듀티": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/header.jpg"
+      },
+      "HELLDIVERS": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394510/header.jpg"
+      },
+      "퍼스트 디센던트": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2074920/header.jpg"
+      },
+      "NARAKA: BLADEPOINT": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1203220/header.jpg"
+      },
+      "Deep Rock Galactic": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/548430/header.jpg"
+      },
+      "Goose Goose Duck": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1568590/header.jpg"
+      },
+      "100% 오렌지 주스": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/282800/header.jpg"
+      },
+      "PEAK": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3527290/31bac6b2eccf09b368f5e95ce510bae2baf3cfcd/header.jpg?t=1792684718"
+      },
+      "승리의 여신: NIKKE": {
+        "kind": "icon",
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/55/f1/f9/55f1f9a2-6d2a-6702-9521-3e55226df1d7/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+      },
+      "마비노기 모바일": {
+        "kind": "icon",
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4b/4a/b2/4b4ab285-001b-fc18-90a9-76cb985bbf38/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+      },
+      "클래시 로얄": {
+        "kind": "icon",
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e2/b1/4f/e2b14f55-785e-df86-e3c1-82ddb37e846c/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+      },
+      "클래시 오브 클랜": {
+        "kind": "icon",
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/01/a1/b9/01a1b9e9-7dd8-8978-8379-0f08843ae829/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+      },
+      "우마무스메 프리티 더비": {
+        "kind": "icon",
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/64/91/db/6491db24-571b-55c8-0466-b158d13aae1d/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+      },
+      "메멘토 모리": {
+        "kind": "icon",
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/54/0d/e1/540de106-6164-5e64-7a5f-5e3f0bf73896/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+      },
+      "TFT 모바일": {
+        "kind": "icon",
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1b/2c/dd/1b2cddc9-239c-f6e4-1ddd-1a33b2653eb1/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+      },
+      "트릭컬 리바이브": {
+        "kind": "icon",
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2e/c0/60/2ec0602e-b895-dfc6-fde4-f296f312b620/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+      },
+      "하스스톤": {
+        "kind": "icon",
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/73/b6/4a73b6b4-59f1-0e36-a577-396a9cab3332/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg"
+      },
+      "몬길: STAR DIVE": {
+        "kind": "icon",
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5f/7f/cd/5f7fcd25-7377-4c5e-b9d3-31da50600807/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+      },
+      "Dungeon Clawler": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2356780/header.jpg"
+      },
+      "메이플스토리M": {
+        "kind": "icon",
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cd/6c/9b/cd6c9b49-4bf8-ed66-8d67-314f2f0fde5b/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+      },
+      "게임개발 스토리": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1847240/header.jpg"
+      },
+      "CloverPit": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3314790/header.jpg"
+      },
+      "이환": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4508340/f5c5673445658e3eb4d66a634def8a96c8b400fb/header.jpg?t=1796178175"
+      },
+      "한게임 섯다&맞고": {
+        "kind": "icon",
+        "src": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a5/88/4c/a5884c44-f885-ecf0-f177-808b7c433b20/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg"
+      },
+      "Loop Hero": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1282730/header.jpg"
+      },
+      "Once Human": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2139460/header.jpg"
+      },
+      "Grand Theft Auto V 레거시": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg"
+      },
+      "Tricky Towers": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/437920/header.jpg"
+      },
+      "Skul: The Hero Slayer": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1147560/header.jpg"
+      },
+      "Stellaris": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/281990/header.jpg"
+      },
+      "Sid Meier's Civilization VI": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/289070/header.jpg"
+      },
+      "Cyberpunk 2077": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg"
+      },
+      "Mount & Blade: Warband": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/48700/header.jpg"
+      },
+      "Football Manager 2020": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1100600/header.jpg"
+      },
+      "데이브 더 다이버": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1868140/header.jpg"
+      },
+      "Project Zomboid": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108600/header.jpg"
+      },
+      "Sid Meier's Civilization V": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8930/header.jpg"
+      },
+      "Lobotomy Corporation": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/568220/header.jpg"
+      },
+      "Monster Hunter: World": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/582010/header.jpg"
+      },
+      "토탈워: 삼국": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/779340/header.jpg"
+      },
+      "Prison Architect": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/233450/header.jpg"
+      },
+      "For The King": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/527230/header.jpg"
+      },
+      "Northgard: Definitive Edition": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/466560/header.jpg"
+      },
+      "Stacklands": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1948280/header.jpg"
+      },
+      "Barony": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/371970/header.jpg"
+      },
+      "Far Cry 3": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/220240/header.jpg"
+      },
+      "Stardew Valley": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg"
+      },
+      "불과 얼음의 춤": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/977950/header.jpg"
+      },
+      "Euro Truck Simulator 2": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/header.jpg"
+      },
+      "Fallout 4": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/377160/header.jpg"
+      },
+      "래트로폴리스": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1108370/header.jpg"
+      },
+      "Cities: Skylines": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/255710/header.jpg"
+      },
+      "메트로 2033 리덕스": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/286690/header.jpg"
+      },
+      "메트로: 라스트 라이트 리덕스": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/287390/header.jpg"
+      },
+      "팰월드": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/header.jpg"
+      },
+      "림월드": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/294100/header.jpg"
+      },
+      "단간론파 시리즈": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413410/header.jpg"
+      },
+      "Hearts of Iron IV": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/header.jpg"
+      },
+      "Football Manager 2023": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1904540/header.jpg"
+      },
+      "Anno 1800": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/916440/header.jpg"
+      },
+      "마피아 데피니티브 에디션": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030840/header.jpg"
+      },
+      "프로스트펑크": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/323190/header.jpg"
+      },
+      "Oxygen Not Included": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/457140/header.jpg"
+      },
+      "크로노 아크": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1188930/header.jpg"
+      },
+      "Red Dead Redemption 2": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg"
+      },
+      "Forager": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/751780/header.jpg"
+      },
+      "메트로 엑소더스": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/412020/header.jpg"
+      },
+      "Raft": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/648800/header.jpg"
+      },
+      "SUPERHOT": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/322500/header.jpg"
+      },
+      "DJMAX RESPECT V": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/960170/header.jpg"
+      },
+      "God of War": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg"
+      },
+      "Darkest Dungeon": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/262060/header.jpg"
+      },
+      "Vampire Survivors": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1794680/header.jpg"
+      },
+      "TEKKEN 7": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/389730/header.jpg"
+      },
+      "토탈 워: 쇼군 2": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/201270/header.jpg"
+      },
+      "They Are Billions": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/644930/header.jpg"
+      },
+      "Frostrain": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2735630/header.jpg"
+      },
+      "The Sims 4": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222670/header.jpg"
+      },
+      "The Witcher 3: Wild Hunt": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg"
+      },
+      "To the Moon": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/206440/header.jpg"
+      },
+      "NieR:Automata": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/524220/header.jpg"
+      },
+      "Crusader Kings III": {
+        "kind": "header",
+        "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/header.jpg"
+      }
     }
   },
   "contact": {
