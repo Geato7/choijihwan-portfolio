@@ -707,3 +707,13 @@ a .ico{margin-left:5px}.btn .ico,.nav-pdf .ico,.side-dock .ico,.overview-yt .ico
 @media(max-width:900px){.play-top{flex-direction:column;align-items:flex-start}.play-stage{min-height:0;padding:14px}.play-stage.is-open .donut-wrap{transform:none}
   .genre-panel{position:static;width:100%;max-height:600px;margin-top:10px;opacity:1;transform:none;pointer-events:auto;display:none}.play-stage.is-open .genre-panel{display:flex}.gp-close{display:none}.donut-hint{display:none}}
 @media(max-width:760px){.play-explore-page{padding-top:96px}.play-top h1{font-size:32px}.play-chips>div{min-width:0;flex:1 1 40%}.seg-name{font-size:22px}.seg-num{font-size:17px}}
+/* 게임 경험: 페이지 폭을 넓게 쓰고 옆 공간에 목록을 띄운다 */
+.play-explore-page .wrap{max-width:1840px;padding:0 32px}
+.play-stage{--pw:min(600px,36vw);min-height:min(780px,calc(100vh - 190px))}
+.donut-wrap{width:min(920px,100%)}
+.genre-panel{width:var(--pw)}
+.play-stage.is-open .donut-wrap{transform:translateX(calc(var(--pw) / -2 - 10px)) scale(.86)}
+.gt-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+@media(max-width:1300px){.play-stage{--pw:min(460px,42%)}.play-stage.is-open .donut-wrap{transform:translateX(-26%) scale(.68)}}
+@media(max-width:900px){.play-explore-page .wrap{padding:0 20px}.play-stage.is-open .donut-wrap{transform:none}.genre-panel{width:100%}}
+@media(min-width:1641px){.play-explore-page .wrap{padding-right:104px}.donut-wrap{width:min(1000px,100%)}.play-stage.is-open .donut-wrap{transform:translateX(calc(var(--pw) / -2 - 10px)) scale(.9)}}
