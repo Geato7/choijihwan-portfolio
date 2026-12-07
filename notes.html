@@ -608,6 +608,96 @@
 .experience-visuals>figure{min-width:0}@media(max-width:760px){.platform-chart{grid-template-columns:minmax(0,150px) minmax(0,1fr)}}
   .play-heading .cta-row{margin:18px 0 28px;}
 
+/* ---------------------------------------------------------------
+   2026-12 리디자인: 진한 글씨, 섹션별 파스텔, 아이콘 버튼, 오른쪽 고정 바
+   --------------------------------------------------------------- */
+:root[data-theme="light"]{--text:#152033;--text-dim:#2f3c55;--text-faint:#46546e;--border:#d8dfea}
+:root[data-theme="dark"]{--text-dim:#e2e2e2;--text-faint:#c4c4c4}
+.ico{width:1.05em;height:1.05em;flex-shrink:0;display:inline-block;vertical-align:-.15em}
+.btn{display:inline-flex;align-items:center;gap:8px}
+a .ico{margin-left:5px}.btn .ico,.nav-pdf .ico,.side-dock .ico,.overview-yt .ico,.project-arrow .ico{margin-left:0}
+
+/* 오른쪽 위 PDF 탭 */
+.nav-pdf{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:8px;background:var(--solid);color:var(--solid-text);font-size:13px;font-weight:600;transition:background .2s}
+.nav-pdf:hover{background:var(--solid-hover)}.nav-pdf .ico{width:17px;height:17px}
+
+/* 오른쪽 고정 아이콘 바 */
+.side-dock{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;padding:7px;border:1px solid var(--border);border-radius:16px;background:var(--nav-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 28px rgba(21,32,51,.10)}
+.side-dock a{position:relative;width:42px;height:42px;display:grid;place-items:center;border-radius:11px;color:var(--text-dim);transition:background .15s,color .15s}
+.side-dock a:hover{background:var(--bg-alt);color:var(--text)}
+.side-dock a.current{background:var(--solid);color:var(--solid-text)}
+.side-dock .ico{width:20px;height:20px}
+.side-dock hr{border:0;border-top:1px solid var(--border);margin:3px 7px}
+.side-dock a::after{content:attr(data-tip);position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;font-weight:600;padding:5px 10px;border-radius:7px;background:var(--solid);color:var(--solid-text);opacity:0;pointer-events:none;transition:opacity .15s}
+.side-dock a:hover::after,.side-dock a:focus-visible::after{opacity:1}
+@media(min-width:761px) and (max-width:1640px){main{padding-right:76px}}
+@media(max-width:760px){.side-dock{top:auto;bottom:12px;right:50%;transform:translateX(50%);flex-direction:row}.side-dock hr{border-top:0;border-left:1px solid var(--border);margin:7px 3px}.side-dock a::after{display:none}main{padding-bottom:80px}.nav-pdf span{display:none}.nav-pdf{padding:0 10px}}
+@media print{.side-dock,.nav-pdf{display:none !important}}
+
+/* 홈: 섹션마다 다른 파스텔 판 */
+.portfolio-overview{--sec-projects:#efeafb;--sec-tools:#e4f4ec;--sec-edu:#e4eefb;--sec-play:#fbe8f0;--sec-about:#faf2dc;
+  --ink-projects:#5b45ad;--ink-tools:#23805a;--ink-edu:#2f63a8;--ink-play:#b03f70;--ink-about:#94700f}
+:root[data-theme="dark"] .portfolio-overview{--sec-projects:#2a2440;--sec-tools:#173429;--sec-edu:#1b2b3d;--sec-play:#37222f;--sec-about:#34301c;
+  --ink-projects:#bcaef3;--ink-tools:#86d6b1;--ink-edu:#97bff0;--ink-play:#f2a8c7;--ink-about:#e6c972}
+.overview-section{border-top:0;border-radius:18px;padding:28px 30px 30px;margin-top:18px}
+#projects{background:var(--sec-projects);--ink:var(--ink-projects)}
+#toolkit{background:var(--sec-tools);--ink:var(--ink-tools)}
+#education{background:var(--sec-edu);--ink:var(--ink-edu)}
+#experience{background:var(--sec-play);--ink:var(--ink-play)}
+#about-me{background:var(--sec-about);--ink:var(--ink-about)}
+.overview-bottom{gap:18px}.overview-bottom>.overview-section{margin-top:18px}
+.overview-heading h2{font-size:24px;font-weight:700}
+.overview-heading h2>span{color:var(--ink);font-weight:700}
+.overview-heading>a{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:var(--bg);color:var(--text);font-size:13px;font-weight:600;border:1px solid transparent;transition:border-color .2s}
+.overview-heading>a:hover{border-color:var(--ink)}.overview-heading>a .ico{color:var(--ink);margin:0}
+.overview-project,.overview-project.pastel-0,.overview-project.pastel-1,.overview-project.pastel-2,.overview-project.pastel-3,.overview-project.pastel-4,.overview-project.pastel-5{background:var(--bg);border-color:transparent}
+.overview-project:hover{border-color:var(--ink)}
+.overview-project h3{font-size:15px;font-weight:700}.overview-project p{font-size:12px;color:var(--text-dim);font-weight:500}
+.project-arrow{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;right:10px;top:10px;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}.project-arrow .ico{width:15px;height:15px}
+.overview-tool-category h3{font-size:13px;font-weight:700;color:var(--ink)}
+.overview-tool{font-size:12px;font-weight:500}.overview-tool .tool-icon-wrap{background:var(--bg);border-color:transparent}
+.overview-education{background:var(--bg);border-color:transparent}
+.overview-education h3{font-size:16px}.overview-education p{font-size:14px;color:var(--text);font-weight:500}.overview-education span{font-size:12px;color:var(--text-dim)}
+.overview-detail-link{font-size:13px;color:var(--text);font-weight:600;display:inline-flex;align-items:center}.overview-detail-link .ico{color:var(--ink)}
+.overview-platforms button{font-size:12px;font-weight:600;color:var(--text-dim);border-color:transparent}
+.overview-platforms button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.overview-stats>a{background:var(--bg);border-color:transparent}.overview-stats strong{font-size:21px;color:var(--ink)}.overview-stats span{font-size:11px}
+.overview-genre{font-size:12px;font-weight:500}.overview-genre b{font-size:12px}.overview-genre>div{background:var(--bg)}
+.overview-chart-note{font-size:12px;color:var(--text-dim)}
+.overview-about>p{font-size:15px;color:var(--text)}
+.overview-story article{background:var(--bg)}.overview-story article>span{font-size:12px;color:var(--ink);font-weight:600}.overview-story h3{font-size:18px}.overview-story p{font-size:14px}
+.overview-methods details{background:var(--bg);border-color:transparent}.overview-methods summary{font-size:14px;font-weight:600}.overview-methods details p{font-size:13px}
+
+/* 홈 히어로 */
+.overview-hero h1{font-size:clamp(30px,3.4vw,46px);font-weight:800}
+.overview-hero p{font-size:17px;color:var(--text);font-weight:500}
+.overview-hero .eyebrow{font-size:12px;font-weight:600;color:var(--solid)}
+.overview-facts{border-left:3px solid var(--solid)}
+.overview-facts p{font-size:15px;font-weight:600;color:var(--text)}
+.overview-facts p>span{font-size:11px;font-weight:600;color:var(--text-faint)}
+.overview-facts>a{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:4px}.overview-facts>a .ico{margin:0}
+.overview-yt{margin-top:16px;padding:9px 14px 9px 11px;font-size:13px;font-weight:600;border:1px solid var(--border);background:var(--bg);color:var(--text)}
+.overview-yt:hover{border-color:#ff0033}.overview-yt .ico-yt{width:24px;height:24px}
+.overview-yt b{font-size:11px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;display:grid;place-items:center;background:var(--bg-alt);color:var(--text-dim)}
+@media(max-width:760px){.overview-section{padding:22px 18px;border-radius:14px}.overview-facts{border-left:0}.overview-hero p{font-size:14px}}
+.overview-heading>a{white-space:nowrap;flex-shrink:0}
+@media(max-width:760px){.overview-heading h2{font-size:19px;gap:9px}.overview-heading h2>span{font-size:17px}.overview-heading>a{font-size:12px;padding:6px 10px}}
+/* 상단 탭: 페이지마다 다른 파스텔 색 */
+.nav-links{--tab-index:#e4eefb;--tab-projects:#efeafb;--tab-devlog:#e4f4ec;--tab-play:#fbe8f0;--tab-contact:#faf2dc;
+  --tabk-index:#2f63a8;--tabk-projects:#5b45ad;--tabk-devlog:#23805a;--tabk-play:#b03f70;--tabk-contact:#94700f;gap:8px}
+:root[data-theme="dark"] .nav-links{--tab-index:#1b2b3d;--tab-projects:#2a2440;--tab-devlog:#173429;--tab-play:#37222f;--tab-contact:#34301c;
+  --tabk-index:#97bff0;--tabk-projects:#bcaef3;--tabk-devlog:#86d6b1;--tabk-play:#f2a8c7;--tabk-contact:#e6c972}
+.nav-links a{padding:6px 14px;border-radius:999px;font-weight:600;color:var(--text);transition:background .15s,color .15s}
+.nav-links a.current{border-bottom:0;padding-bottom:6px;color:#fff}
+.nav-index{background:var(--tab-index)}.nav-index:hover,.nav-index.current{background:var(--tabk-index)}
+.nav-projects{background:var(--tab-projects)}.nav-projects:hover,.nav-projects.current{background:var(--tabk-projects)}
+.nav-devlog{background:var(--tab-devlog)}.nav-devlog:hover,.nav-devlog.current{background:var(--tabk-devlog)}
+.nav-play{background:var(--tab-play)}.nav-play:hover,.nav-play.current{background:var(--tabk-play)}
+.nav-contact{background:var(--tab-contact)}.nav-contact:hover,.nav-contact.current{background:var(--tabk-contact)}
+.nav-links a:hover{color:#fff}
+:root[data-theme="dark"] .nav-links a.current,:root[data-theme="dark"] .nav-links a:hover{color:#10131a}
+@media(max-width:760px){.nav-links{gap:0}.nav-links.open{padding:8px 16px}.nav-links a{border-radius:10px;margin:4px 0;border-top:0;padding:12px 16px}}
+
 </style>
 </head>
 <body>
@@ -616,13 +706,14 @@
   <div class="nav-inner">
     <a class="logo" href="index.html">최지환</a>
     <nav class="nav-links" id="navLinks">
-      <a href="index.html">소개</a>
-      <a href="projects.html">프로젝트</a>
-      <a href="notes.html" class="current" aria-current="page">기획 노트</a>
-      <a href="play.html">게임 경험</a>
-      <a href="contact.html">연락처</a>
+      <a class="nav-index" href="index.html">소개</a>
+      <a class="nav-projects" href="projects.html">프로젝트</a>
+      <a class="nav-devlog current" href="notes.html" aria-current="page">기획 노트</a>
+      <a class="nav-play" href="play.html">게임 경험</a>
+      <a class="nav-contact" href="contact.html">연락처</a>
     </nav>
     <div class="nav-actions">
+      <a class="nav-pdf" href="files/최지환_이력서_자기소개서.pdf?v=20261207c" target="_blank" rel="noopener" title="이력서 · 자기소개서 PDF"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 14h6M9 18h4"/></svg><span>이력서 PDF</span></a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="밝은 화면 / 어두운 화면 전환" title="밝게 / 어둡게">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4.2"></circle>
@@ -638,12 +729,21 @@
     </div>
   </div>
 </header>
+<nav class="side-dock" aria-label="빠른 이동">
+  <a href="index.html" data-tip="소개" aria-label="소개"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6.5 8-6.5s8 2.5 8 6.5"/></svg></a>
+  <a href="projects.html" data-tip="프로젝트" aria-label="프로젝트"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></a>
+  <a href="notes.html" data-tip="기획 노트" aria-label="기획 노트" class="current" aria-current="page"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h6"/></svg></a>
+  <a href="play.html" data-tip="게임 경험" aria-label="게임 경험"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r=".8"/><circle cx="18" cy="14" r=".8"/></svg></a>
+  <a href="contact.html" data-tip="연락처" aria-label="연락처"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+  <hr>
+  <a href="#top" data-tip="맨 위로" aria-label="맨 위로"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+</nav>
 
 <main>
 
 <section class="project notes-studio" id="notes"><div class="wrap">
     <div class="notes-heading"><div><div class="eyebrow">DESIGN JOURNAL</div><h1>기획 노트</h1><p class="section-lead">장르마다 달라지는 재미의 구조를 분석하고, 직접 만들며 기록했습니다. 관심 있는 장르와 프로젝트를 골라 기획 의도와 개선 과정을 읽어보세요.</p></div><div class="notes-count"><strong>93</strong><span>개의 작업 기록</span></div></div>
-    <div class="notes-controls"><span class="filter-caption">장르로 찾아보기</span><div class="devlog-filter" id="devlogFilter"><button type="button" class="dl-chip is-on" data-genre="" aria-pressed="true">전체 <b>93</b></button><button type="button" class="dl-chip" data-genre="전략 · 시뮬레이션" aria-pressed="false">전략 · 시뮬레이션 <b>32</b></button><button type="button" class="dl-chip" data-genre="협동 · 캐주얼" aria-pressed="false">협동 · 캐주얼 <b>20</b></button><button type="button" class="dl-chip" data-genre="생활 · 시뮬레이션" aria-pressed="false">생활 · 시뮬레이션 <b>14</b></button><button type="button" class="dl-chip" data-genre="공통 기획 · 제작" aria-pressed="false">공통 기획 · 제작 <b>10</b></button><button type="button" class="dl-chip" data-genre="액션 · RPG" aria-pressed="false">액션 · RPG <b>6</b></button><button type="button" class="dl-chip" data-genre="생존 · 액션" aria-pressed="false">생존 · 액션 <b>3</b></button><button type="button" class="dl-chip" data-genre="스토리 · 퍼즐" aria-pressed="false">스토리 · 퍼즐 <b>3</b></button><button type="button" class="dl-chip" data-genre="슈팅 · 아케이드" aria-pressed="false">슈팅 · 아케이드 <b>2</b></button><button type="button" class="dl-chip" data-genre="MOBA" aria-pressed="false">MOBA <b>2</b></button><button type="button" class="dl-chip" data-genre="여러 장르" aria-pressed="false">여러 장르 <b>1</b></button></div><div class="notes-search-row"><label>프로젝트<select id="noteProject"><option value="">전체 프로젝트</option><option value="Aftermath">Aftermath (22)</option><option value="스컬: 더 히어로 슬레이어">스컬: 더 히어로 슬레이어 (1)</option><option value="배틀그라운드">배틀그라운드 (1)</option><option value="미메시스">미메시스 (1)</option><option value="Flower Shop Tycoon">Flower Shop Tycoon (13)</option><option value="Flower Rush">Flower Rush (20)</option><option value="좀비고">좀비고 (2)</option><option value="닭의 요새">닭의 요새 (6)</option><option value="포트폴리오 사이트">포트폴리오 사이트 (3)</option><option value="엘브네아">엘브네아 (1)</option><option value="게임 기획 과정">게임 기획 과정 (23)</option></select></label><label>작업 종류<select id="noteCat"><option value="">전체 작업</option><option value="시스템 · 데이터">시스템 · 데이터 (15)</option><option value="레벨 디자인">레벨 디자인 (12)</option><option value="밸런스 · 경제">밸런스 · 경제 (11)</option><option value="UI · UX">UI · UX (10)</option><option value="구현 · 기술">구현 · 기술 (10)</option><option value="QA · 검증">QA · 검증 (10)</option><option value="분석 · 역기획">분석 · 역기획 (10)</option><option value="회고 · 정리">회고 · 정리 (7)</option><option value="기획 제안">기획 제안 (6)</option><option value="콘텐츠 · 캐릭터">콘텐츠 · 캐릭터 (2)</option></select></label><label class="note-search">글 검색<input type="search" id="noteSearch" placeholder="제목, 게임 이름, 기획 내용 검색"></label><button type="button" id="noteReset">필터 초기화</button></div></div>
+    <div class="notes-controls"><span class="filter-caption">장르로 찾아보기</span><div class="devlog-filter" id="devlogFilter"><button type="button" class="dl-chip is-on" data-genre="" aria-pressed="true">전체 <b>93</b></button><button type="button" class="dl-chip" data-genre="전략 · 시뮬레이션" aria-pressed="false">전략 · 시뮬레이션 <b>32</b></button><button type="button" class="dl-chip" data-genre="협동 · 캐주얼" aria-pressed="false">협동 · 캐주얼 <b>20</b></button><button type="button" class="dl-chip" data-genre="생활 · 시뮬레이션" aria-pressed="false">생활 · 시뮬레이션 <b>14</b></button><button type="button" class="dl-chip" data-genre="공통 기획 · 제작" aria-pressed="false">공통 기획 · 제작 <b>10</b></button><button type="button" class="dl-chip" data-genre="액션 · RPG" aria-pressed="false">액션 · RPG <b>6</b></button><button type="button" class="dl-chip" data-genre="생존 · 액션" aria-pressed="false">생존 · 액션 <b>3</b></button><button type="button" class="dl-chip" data-genre="스토리 · 퍼즐" aria-pressed="false">스토리 · 퍼즐 <b>3</b></button><button type="button" class="dl-chip" data-genre="슈팅 · 아케이드" aria-pressed="false">슈팅 · 아케이드 <b>2</b></button><button type="button" class="dl-chip" data-genre="MOBA" aria-pressed="false">MOBA <b>2</b></button><button type="button" class="dl-chip" data-genre="여러 장르" aria-pressed="false">여러 장르 <b>1</b></button></div><div class="notes-search-row"><label>프로젝트<select id="noteProject"><option value="">전체 프로젝트</option><option value="Aftermath">Aftermath (22)</option><option value="스컬: 더 히어로 슬레이어">스컬: 더 히어로 슬레이어 (1)</option><option value="배틀그라운드">배틀그라운드 (1)</option><option value="미메시스">미메시스 (1)</option><option value="Flower Shop Tycoon">Flower Shop Tycoon (13)</option><option value="Flower Rush">Flower Rush (20)</option><option value="좀비고">좀비고 (2)</option><option value="닭의 요새">닭의 요새 (6)</option><option value="포트폴리오 사이트">포트폴리오 사이트 (3)</option><option value="엘브네아">엘브네아 (1)</option><option value="게임 개발자 양성 과정">게임 개발자 양성 과정 (23)</option></select></label><label>작업 종류<select id="noteCat"><option value="">전체 작업</option><option value="시스템 · 데이터">시스템 · 데이터 (15)</option><option value="레벨 디자인">레벨 디자인 (12)</option><option value="밸런스 · 경제">밸런스 · 경제 (11)</option><option value="UI · UX">UI · UX (10)</option><option value="구현 · 기술">구현 · 기술 (10)</option><option value="QA · 검증">QA · 검증 (10)</option><option value="분석 · 역기획">분석 · 역기획 (10)</option><option value="회고 · 정리">회고 · 정리 (7)</option><option value="기획 제안">기획 제안 (6)</option><option value="콘텐츠 · 캐릭터">콘텐츠 · 캐릭터 (2)</option></select></label><label class="note-search">글 검색<input type="search" id="noteSearch" placeholder="제목, 게임 이름, 기획 내용 검색"></label><button type="button" id="noteReset">필터 초기화</button></div></div>
     <p id="noteResult" class="note-result" role="status">전체 93개의 기록</p><div class="devlog-list note-grid" id="devlogList"><article class="devlog-entry note-card" id="note-0" data-tag="Aftermath" data-cat="시스템 · 데이터" data-genre="전략 · 시뮬레이션">
     <div class="note-card-top"><span class="note-genre">전략 · 시뮬레이션</span><time>2026-11-23</time></div>
     <span class="note-project">Aftermath · 시스템 · 데이터</span><h3 class="devlog-title">Aftermath 최종 기획서 ① 게임 개요·핵심 시스템 — 세 역할이 12일을 버티는 규칙</h3><p class="note-excerpt">Aftermath를 최종 구현 기준으로 다시 정리한 기획서 6권 중 첫 권입니다. 한 판 12일의 낮과 밤 구조, 게임 상태 흐름, 국왕·귀족·기사 세 역할의 분담과 협동, 조작, 레벨·스킬트리, 국왕 영지 경영, 기사 필드 개척, 귀족 외교·내정을 담았습니다.</p>
@@ -654,7 +754,7 @@
 상태 흐름도, 키보드 배치도, 생산 체인 같은 도식 8개와 차트 4개를 넣었습니다. 게임 캡처 5장은 11월 4일 시점 화면이라 최종 UI와 조금 다릅니다.
 
 6권 시리즈이며 기준은 2026-11-21 dev 최신(명세 v3.236)입니다. 명세에 적혀 있어도 코드와 CSV에 반영되지 않은 것은 본문에서 빼고 부록 「보류·폐기 항목」에 따로 모았습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20261123_Aftermath최종기획서01_게임개요핵심시스템_최지환.pdf" target="_blank" rel="noopener">최종 기획서 PDF (21쪽) ↗</a>
+    <a class="devlog-file" href="files/devlog/20261123_Aftermath최종기획서01_게임개요핵심시스템_최지환.pdf" target="_blank" rel="noopener">최종 기획서 PDF (21쪽)<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
 <article class="devlog-entry note-card" id="note-1" data-tag="Aftermath" data-cat="레벨 디자인" data-genre="전략 · 시뮬레이션">
     <div class="note-card-top"><span class="note-genre">전략 · 시뮬레이션</span><time>2026-11-23</time></div>
@@ -666,7 +766,7 @@
 처음 구역 배분 3/15/12/6, 구역 띠·간격 규칙, MapCheck는 제가 만들었습니다. 3/13/11/9 재배분과 공격로 고정은 임상진 님이 결정하고 구현한 것이라 그렇게 표기했습니다.
 
 6권 시리즈이며 기준은 2026-11-21 dev 최신(명세 v3.236)입니다. 명세에 적혀 있어도 코드와 CSV에 반영되지 않은 것은 본문에서 빼고 부록 「보류·폐기 항목」에 따로 모았습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20261123_Aftermath최종기획서02_레벨디자인_최지환.pdf" target="_blank" rel="noopener">최종 기획서 PDF (19쪽) ↗</a>
+    <a class="devlog-file" href="files/devlog/20261123_Aftermath최종기획서02_레벨디자인_최지환.pdf" target="_blank" rel="noopener">최종 기획서 PDF (19쪽)<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
 <article class="devlog-entry note-card" id="note-2" data-tag="Aftermath" data-cat="밸런스 · 경제" data-genre="전략 · 시뮬레이션">
     <div class="note-card-top"><span class="note-genre">전략 · 시뮬레이션</span><time>2026-11-23</time></div>
@@ -678,7 +778,7 @@
 맞지 않는 곳도 그대로 적었습니다. 처치 경험치(임시값)까지 넣으면 12일 누적이 11,186으로 목표 70~80레벨을 넘어 100레벨에 닿습니다. 건물 Lv당 스탯은 명세와 CSV가 다릅니다. 경제 수치는 CSV 값으로 한 계산이고 12일 실측은 아직 없습니다.
 
 6권 시리즈이며 기준은 2026-11-21 dev 최신(명세 v3.236)입니다. 명세에 적혀 있어도 코드와 CSV에 반영되지 않은 것은 본문에서 빼고 부록 「보류·폐기 항목」에 따로 모았습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20261123_Aftermath최종기획서03_밸런스_최지환.pdf" target="_blank" rel="noopener">최종 기획서 PDF (23쪽) ↗</a>
+    <a class="devlog-file" href="files/devlog/20261123_Aftermath최종기획서03_밸런스_최지환.pdf" target="_blank" rel="noopener">최종 기획서 PDF (23쪽)<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
 <article class="devlog-entry note-card" id="note-3" data-tag="Aftermath" data-cat="시스템 · 데이터" data-genre="전략 · 시뮬레이션">
     <div class="note-card-top"><span class="note-genre">전략 · 시뮬레이션</span><time>2026-11-23</time></div>
@@ -690,7 +790,7 @@
 저장소에 캠페인 화면 캡처가 없어 화면 그림은 명세 좌표로 다시 그린 와이어프레임입니다. 4장 승격 영토처럼 명세와 CSV가 다른 값은 CSV를 썼습니다.
 
 6권 시리즈이며 기준은 2026-11-21 dev 최신(명세 v3.236)입니다. 명세에 적혀 있어도 코드와 CSV에 반영되지 않은 것은 본문에서 빼고 부록 「보류·폐기 항목」에 따로 모았습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20261123_Aftermath최종기획서04_캠페인모드_최지환.pdf" target="_blank" rel="noopener">최종 기획서 PDF (22쪽) ↗</a>
+    <a class="devlog-file" href="files/devlog/20261123_Aftermath최종기획서04_캠페인모드_최지환.pdf" target="_blank" rel="noopener">최종 기획서 PDF (22쪽)<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
 <article class="devlog-entry note-card" id="note-4" data-tag="Aftermath" data-cat="UI · UX" data-genre="전략 · 시뮬레이션">
     <div class="note-card-top"><span class="note-genre">전략 · 시뮬레이션</span><time>2026-11-23</time></div>
@@ -702,7 +802,7 @@
 코드 좌표상 실패 문구 줄과 부대 칸이 같은 높이라 겹칠 수 있는 곳, 명세보다 코드가 앞서 있는 곳(결과 화면)은 '확인 필요'로 남겼습니다.
 
 6권 시리즈이며 기준은 2026-11-21 dev 최신(명세 v3.236)입니다. 명세에 적혀 있어도 코드와 CSV에 반영되지 않은 것은 본문에서 빼고 부록 「보류·폐기 항목」에 따로 모았습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20261123_Aftermath최종기획서05_UIUX연출_최지환.pdf" target="_blank" rel="noopener">최종 기획서 PDF (24쪽) ↗</a>
+    <a class="devlog-file" href="files/devlog/20261123_Aftermath최종기획서05_UIUX연출_최지환.pdf" target="_blank" rel="noopener">최종 기획서 PDF (24쪽)<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
 <article class="devlog-entry note-card" id="note-5" data-tag="Aftermath" data-cat="구현 · 기술" data-genre="전략 · 시뮬레이션">
     <div class="note-card-top"><span class="note-genre">전략 · 시뮬레이션</span><time>2026-11-23</time></div>
@@ -714,7 +814,7 @@
 아트 제작 규격과 PixelLab 작업 방식은 임동률 님 워크스페이스 작업이라 제 몫(규격 승인, 게임 연결과 검사 코드, 53색 팔레트 결정 등)과 나눠 적었습니다. GitHub Actions 자동 검사는 초안만 있고, 3인이 치트 없이 12일을 완주한 기록은 아직 없습니다.
 
 6권 시리즈이며 기준은 2026-11-21 dev 최신(명세 v3.236)입니다. 명세에 적혀 있어도 코드와 CSV에 반영되지 않은 것은 본문에서 빼고 부록 「보류·폐기 항목」에 따로 모았습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20261123_Aftermath최종기획서06_구현개발파이프라인_최지환.pdf" target="_blank" rel="noopener">최종 기획서 PDF (21쪽) ↗</a>
+    <a class="devlog-file" href="files/devlog/20261123_Aftermath최종기획서06_구현개발파이프라인_최지환.pdf" target="_blank" rel="noopener">최종 기획서 PDF (21쪽)<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
 <article class="devlog-entry note-card" id="note-6" data-tag="스컬: 더 히어로 슬레이어" data-cat="기획 제안" data-genre="액션 · RPG">
     <div class="note-card-top"><span class="note-genre">액션 · RPG</span><time>2026-11-17</time></div>
@@ -726,7 +826,7 @@
 연출은 장면 3개를 컷 단위 콘티로 나눠 컷마다 카메라 거리, 길이, 캐릭터 동선을 정했습니다. 런 도중에 나오는 발견 장면은 10초 안에 끝내고, 마지막 장면은 대사 없이 동선과 조명만으로 설계했습니다. 첫 장면에서 NPC가 랜턴을 내미는 손을 마지막 장면에서 같은 구도로 반복해 두 장면을 이었습니다. 퀘스트 테이블과 연출 트리거 테이블은 분리해서, 연출을 바꿔도 퀘스트 조건이 깨지지 않는 구조로 만들었습니다.
 
 개인 제안서이며 스컬·퀘스트·수치는 모두 가상의 설계안으로 실제 게임과 개발사의 계획과 관계없습니다. 수록 이미지는 기획 의도를 전달하려고 AI로 만든 오리지널 콘셉트 이미지입니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20261117_스컬신규스컬등불지기제안서_최지환.pdf" target="_blank" rel="noopener">기획 제안서 PDF (10쪽) ↗</a>
+    <a class="devlog-file" href="files/devlog/20261117_스컬신규스컬등불지기제안서_최지환.pdf" target="_blank" rel="noopener">기획 제안서 PDF (10쪽)<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
 <article class="devlog-entry note-card" id="note-7" data-tag="Aftermath" data-cat="레벨 디자인" data-genre="전략 · 시뮬레이션">
     <div class="note-card-top"><span class="note-genre">전략 · 시뮬레이션</span><time>2026-11-09</time></div>
@@ -808,7 +908,7 @@
 공식 지도 원본에서 거점 좌표를 읽고, 공개된 원 지름으로 안전구역을 2만 번 뽑아 거점별 포함 확률을 계산했습니다. 에란겔 프리즌은 1단계 원에 들어올 확률이 35%로 포친키(75%)의 절반이었고, 미라마 프리즌은 2.6%로 사실상 원 밖 거점이었습니다. 실제 원 결정 규칙은 공개되지 않아 상대 비교용 모델로만 썼습니다.
 
 가장 좋아하는 에란겔 프리즌은 암벽 분지 안에 있고 도로 진입이 북쪽 한 곳뿐입니다. 안쪽 파밍은 안정적이지만 원이 반대편에 잡히면 바깥 능선을 먼저 잡은 팀에게 막히기 쉽습니다. 사녹이 2020년 리마스터 뒤 플레이어 반응으로 2022년에 원래 모습으로 돌아간 사례에서 '상징은 지키고 기능만 고친다'는 기준을 뽑았고, 그 기준으로 남쪽 배수로 출구·능선 초소·북문 차고 세 가지를 제안했습니다. 검증 지표와 절차까지 PDF에 담았습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20261015_배틀그라운드레벨디자인분석_최지환.pdf" target="_blank" rel="noopener">레벨 디자인 분석서 PDF (14쪽) ↗</a>
+    <a class="devlog-file" href="files/devlog/20261015_배틀그라운드레벨디자인분석_최지환.pdf" target="_blank" rel="noopener">레벨 디자인 분석서 PDF (14쪽)<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
 <article class="devlog-entry note-card" id="note-14" data-tag="미메시스" data-cat="분석 · 역기획" data-genre="생존 · 액션">
     <div class="note-card-top"><span class="note-genre">생존 · 액션</span><time>2026-10-15</time></div>
@@ -818,7 +918,7 @@
 가장 흥미로웠던 점은 배신자 역할을 플레이어가 아니라 AI 몬스터에게 넘긴 구조입니다. 네 명 모두 같은 편인데도 서로를 의심해야 하고, 시간 압박(자정 전 귀환, 오염된 비)이 흩어짐을 만들어 의심을 키웁니다. 플레이 중에는 우리끼리 일부러 미메시스 흉내를 내서 진짜 몬스터와 동료가 헷갈리는 순간이 가장 재미있었는데, 몬스터가 사람을 흉내 내는 구조라서 사람도 몬스터를 흉내 낼 수 있는 대칭이 만든 창발 플레이라고 정리했습니다.
 
 아쉬웠던 점은 반복이었습니다. 던전마다 의심이 작동하는 방식이 같아 공간이 비슷하게 느껴졌고, 판이 쌓일수록 긴장이 줄었습니다. 2026년 6월 첫 대규모 업데이트가 개체별 행동 특성, 유연한 진행 구조, 던전 내부 개편을 넣은 것을 이 한계에 대한 대응으로 비교했습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20261015_미메시스게임분석_최지환.pdf" target="_blank" rel="noopener">게임 분석서 PDF (5쪽) ↗</a>
+    <a class="devlog-file" href="files/devlog/20261015_미메시스게임분석_최지환.pdf" target="_blank" rel="noopener">게임 분석서 PDF (5쪽)<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
 <article class="devlog-entry note-card" id="note-15" data-tag="Aftermath" data-cat="레벨 디자인" data-genre="전략 · 시뮬레이션">
     <div class="note-card-top"><span class="note-genre">전략 · 시뮬레이션</span><time>2026-10-14</time></div>
@@ -836,7 +936,7 @@
 5단계(10/14) 측정 뒤 난이도 하향. 개발 봇 3인으로 돌린 판이 모두 1일차에 졌고, 적 HP·공격 ×0.6, 적 수 ×2/3, 본성 HP 3000으로 내렸습니다(팀 승인 전).
 
 돌아보면 전제가 바뀔 때마다 곡선을 처음부터 다시 짰고, 문서마다 4벌로 갈라진 적 수는 CSV 하나를 기준으로 맞췄습니다. 모델로 추정한 숫자는 결국 측정으로 다시 확인해야 한다는 것을 이번에 가장 크게 배웠습니다. 대부분의 값은 아직 팀 검토 전 초안입니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20261014_Aftermath_레벨디자인변경이력_최지환.pdf" target="_blank" rel="noopener">레벨 디자인 변경 이력 기획서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20261014_Aftermath_레벨디자인변경이력_최지환.pdf" target="_blank" rel="noopener">레벨 디자인 변경 이력 기획서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
 <article class="devlog-entry note-card" id="note-16" data-tag="Aftermath" data-cat="QA · 검증" data-genre="전략 · 시뮬레이션">
     <div class="note-card-top"><span class="note-genre">전략 · 시뮬레이션</span><time>2026-10-14</time></div>
@@ -850,7 +950,7 @@
 304판 기록으로 1일차를 정량 분석해 보니 본성을 지키는 데 필요한 자원이 준비 시간 수입의 약 101%였습니다. 봇이 약한 것과 수치가 빠듯한 것이 곱으로 작용하고 있었고, 돈을 2.5배로 주고 적을 줄여도 졌습니다. 그래서 수치보다 봇 정책을 먼저 고쳐야 한다고 판단했습니다.
 
 가장 크게 배운 것은 판 사이 편차입니다. 정책 자동 탐색 93판에서 1위로 보인 정책이 새 시드로 다시 재자 차이가 사라졌고, 같은 정책·같은 시드에서도 처치 수가 25 대 7로 갈렸습니다. 비교는 반복과 재검증 없이는 믿을 수 없습니다. 12일 완주와 사람 판 비교는 아직 남아 있고, 측정과 문서 작성 일부는 AI 에이전트에 맡겨 진행했습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20261014_Aftermath_개발봇AI_최지환.pdf" target="_blank" rel="noopener">개발 봇 AI 기획서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20261014_Aftermath_개발봇AI_최지환.pdf" target="_blank" rel="noopener">개발 봇 AI 기획서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
 <article class="devlog-entry note-card" id="note-17" data-tag="Aftermath" data-cat="레벨 디자인" data-genre="전략 · 시뮬레이션">
     <div class="note-card-top"><span class="note-genre">전략 · 시뮬레이션</span><time>2026-10-10</time></div>
@@ -1342,7 +1442,7 @@
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">4~5년간 플레이해온 게임을 유저가 아니라 기획자 시선으로 다시 봤습니다. MDA(Mechanics–Dynamics–Aesthetics) 로 나눠서, 어떤 규칙이 어떤 플레이를 만들고 그게 무슨 재미로 이어지는지 짚었습니다. 그 위에 신규 콘텐츠 2건을 제안했습니다.
 
 혼자 한 분석이라 회사의 사정이나 지표를 모르는 채로 쓴 제안입니다. 그래서 '이런 걸 넣자' 보다 '지금 구조에서 무엇이 비어 있나' 를 찾는 데 시간을 더 썼습니다. 분석 전문은 아래 링크에 있습니다.</p></details>
-    <a class="devlog-file" href="projects/zombiehigh.html" target="_blank" rel="noopener">분석 전문 보기 ↗</a>
+    <a class="devlog-file" href="projects/zombiehigh.html" target="_blank" rel="noopener">분석 전문 보기<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
 <article class="devlog-entry note-card" id="note-59" data-tag="닭의 요새" data-cat="회고 · 정리" data-genre="전략 · 시뮬레이션">
     <div class="note-card-top"><span class="note-genre">전략 · 시뮬레이션</span><time>2026-09-04</time></div>
@@ -1416,143 +1516,143 @@
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">‘제안이 실제로 유효한지 짚는 과정이 없다’는 지적을 받고 따로 따져봤습니다. 결론은 주장을 좁히는 것이었습니다. 단독 소탕전은 매칭 풀을 늘리지 못합니다. 대신 파티 레이드의 실질 참여 인원인 ‘동접 × 파티 결성 성공률’에서 곱셈 항이 없다는 점이 이 콘텐츠의 값어치입니다. 도입 후 파티 레이드 참여자가 오히려 줄면 실패로 본다는 반증 조건을 먼저 정해뒀습니다.</p></details>
 
   </article>
-<article class="devlog-entry note-card" id="note-70" data-tag="게임 기획 과정" data-cat="레벨 디자인" data-genre="공통 기획 · 제작">
+<article class="devlog-entry note-card" id="note-70" data-tag="게임 개발자 양성 과정" data-cat="레벨 디자인" data-genre="공통 기획 · 제작">
     <div class="note-card-top"><span class="note-genre">공통 기획 · 제작</span><time>2026-06-22</time></div>
-    <span class="note-project">게임 기획 과정 · 레벨 디자인</span><h3 class="devlog-title">탑다운 레벨 디자인 — 지하 본부 침투</h3><p class="note-excerpt">지하 4층을 ‘위기 — 완화’ 리듬으로 배치했습니다. EMP 수류탄을 5개로 제한해 3층에서 쓰면 4층이 어려워지는 트레이드오프를 만들었고, 마지막 층은 앞선 세 층과 달리 전투가 아닌 잠입으로 뒤집었습니다. 데이터를 확보하는 순간 제한 시간이 배속으로 줄어들게 해 클라이맥스를 만들었습니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 레벨 디자인</span><h3 class="devlog-title">탑다운 레벨 디자인 — 지하 본부 침투</h3><p class="note-excerpt">지하 4층을 ‘위기 — 완화’ 리듬으로 배치했습니다. EMP 수류탄을 5개로 제한해 3층에서 쓰면 4층이 어려워지는 트레이드오프를 만들었고, 마지막 층은 앞선 세 층과 달리 전투가 아닌 잠입으로 뒤집었습니다. 데이터를 확보하는 순간 제한 시간이 배속으로 줄어들게 해 클라이맥스를 만들었습니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">지하 4층을 ‘위기 — 완화’ 리듬으로 배치했습니다. EMP 수류탄을 5개로 제한해 3층에서 쓰면 4층이 어려워지는 트레이드오프를 만들었고, 마지막 층은 앞선 세 층과 달리 전투가 아닌 잠입으로 뒤집었습니다. 데이터를 확보하는 순간 제한 시간이 배속으로 줄어들게 해 클라이맥스를 만들었습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260622_탑다운레벨디자인_26_최지환.pdf" target="_blank" rel="noopener">레벨 디자인 기획서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260622_탑다운레벨디자인_26_최지환.pdf" target="_blank" rel="noopener">레벨 디자인 기획서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-71" data-tag="게임 기획 과정" data-cat="시스템 · 데이터" data-genre="공통 기획 · 제작">
+<article class="devlog-entry note-card" id="note-71" data-tag="게임 개발자 양성 과정" data-cat="시스템 · 데이터" data-genre="공통 기획 · 제작">
     <div class="note-card-top"><span class="note-genre">공통 기획 · 제작</span><time>2026-06-15</time></div>
-    <span class="note-project">게임 기획 과정 · 시스템 · 데이터</span><h3 class="devlog-title">퀘스트 클래스 설계</h3><p class="note-excerpt">퀘스트·트리거·보상 세 테이블로 나누고 컬럼 정의부터 실제 데이터 13개까지 채웠습니다. 시작 트리거와 완료 트리거를 따로 만들지 않고 한 테이블에서 trigger_type으로 구분했고, 갈라지는 퀘스트(Q011-1 / Q011-2)를 어떻게 표현할지가 실제 고민이었습니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 시스템 · 데이터</span><h3 class="devlog-title">퀘스트 클래스 설계</h3><p class="note-excerpt">퀘스트·트리거·보상 세 테이블로 나누고 컬럼 정의부터 실제 데이터 13개까지 채웠습니다. 시작 트리거와 완료 트리거를 따로 만들지 않고 한 테이블에서 trigger_type으로 구분했고, 갈라지는 퀘스트(Q011-1 / Q011-2)를 어떻게 표현할지가 실제 고민이었습니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">퀘스트·트리거·보상 세 테이블로 나누고 컬럼 정의부터 실제 데이터 13개까지 채웠습니다. 시작 트리거와 완료 트리거를 따로 만들지 않고 한 테이블에서 trigger_type으로 구분했고, 갈라지는 퀘스트(Q011-1 / Q011-2)를 어떻게 표현할지가 실제 고민이었습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260615_퀘스트클래스설계_26_최지환.xlsx" target="_blank" rel="noopener">설계 시트 (XLSX) ↗</a>
+    <a class="devlog-file" href="files/devlog/20260615_퀘스트클래스설계_26_최지환.xlsx" target="_blank" rel="noopener">설계 시트 (XLSX)<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-72" data-tag="게임 기획 과정" data-cat="콘텐츠 · 캐릭터" data-genre="공통 기획 · 제작">
+<article class="devlog-entry note-card" id="note-72" data-tag="게임 개발자 양성 과정" data-cat="콘텐츠 · 캐릭터" data-genre="공통 기획 · 제작">
     <div class="note-card-top"><span class="note-genre">공통 기획 · 제작</span><time>2026-06-12</time></div>
-    <span class="note-project">게임 기획 과정 · 콘텐츠 · 캐릭터</span><h3 class="devlog-title">퀘스트 기획서 — 영화 「모범시민」</h3><p class="note-excerpt">영화 한 편을 퀘스트 20개로 옮겼습니다. ‘사전 준비 → 습격 → 도주’를 핵심 루프로 잡되, 주인공이 수감되는 3장부터는 직접 조작에서 원격 조작으로 플레이 패턴 자체를 바꿔 같은 루프가 지루해지지 않게 했습니다. 준비 단계의 정보 수집량이 이후 습격 난이도를 바꾸도록 묶은 것이 핵심입니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 콘텐츠 · 캐릭터</span><h3 class="devlog-title">퀘스트 기획서 — 영화 「모범시민」</h3><p class="note-excerpt">영화 한 편을 퀘스트 20개로 옮겼습니다. ‘사전 준비 → 습격 → 도주’를 핵심 루프로 잡되, 주인공이 수감되는 3장부터는 직접 조작에서 원격 조작으로 플레이 패턴 자체를 바꿔 같은 루프가 지루해지지 않게 했습니다. 준비 단계의 정보 수집량이 이후 습격 난이도를 바꾸도록 묶은 것이 핵심입니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">영화 한 편을 퀘스트 20개로 옮겼습니다. ‘사전 준비 → 습격 → 도주’를 핵심 루프로 잡되, 주인공이 수감되는 3장부터는 직접 조작에서 원격 조작으로 플레이 패턴 자체를 바꿔 같은 루프가 지루해지지 않게 했습니다. 준비 단계의 정보 수집량이 이후 습격 난이도를 바꾸도록 묶은 것이 핵심입니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260612_퀘스트작성연습_26_최지환.pdf" target="_blank" rel="noopener">퀘스트 기획서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260612_퀘스트작성연습_26_최지환.pdf" target="_blank" rel="noopener">퀘스트 기획서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-73" data-tag="게임 기획 과정" data-cat="기획 제안" data-genre="전략 · 시뮬레이션">
+<article class="devlog-entry note-card" id="note-73" data-tag="게임 개발자 양성 과정" data-cat="기획 제안" data-genre="전략 · 시뮬레이션">
     <div class="note-card-top"><span class="note-genre">전략 · 시뮬레이션</span><time>2026-06-11</time></div>
-    <span class="note-project">게임 기획 과정 · 기획 제안</span><h3 class="devlog-title">상용 게임 지표 개선 제안서 — TFT</h3><p class="note-excerpt">인기 순위 4위인데 매출 81위라는 격차를 문제로 잡았습니다. AI 전적 분석 피드백으로 고착률·이용 시간·BU Rate·ARPPU·신규 잔존율을 각각 어떤 경로로 개선하는지 나눠 적었고, 이벤트성 매출과 달리 왜 효과가 지속되는지를 월별 시나리오로 정리했습니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 기획 제안</span><h3 class="devlog-title">상용 게임 지표 개선 제안서 — TFT</h3><p class="note-excerpt">인기 순위 4위인데 매출 81위라는 격차를 문제로 잡았습니다. AI 전적 분석 피드백으로 고착률·이용 시간·BU Rate·ARPPU·신규 잔존율을 각각 어떤 경로로 개선하는지 나눠 적었고, 이벤트성 매출과 달리 왜 효과가 지속되는지를 월별 시나리오로 정리했습니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">인기 순위 4위인데 매출 81위라는 격차를 문제로 잡았습니다. AI 전적 분석 피드백으로 고착률·이용 시간·BU Rate·ARPPU·신규 잔존율을 각각 어떤 경로로 개선하는지 나눠 적었고, 이벤트성 매출과 달리 왜 효과가 지속되는지를 월별 시나리오로 정리했습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260611_상용게임지표제안서_26_최지환.pdf" target="_blank" rel="noopener">제안서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260611_상용게임지표제안서_26_최지환.pdf" target="_blank" rel="noopener">제안서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-74" data-tag="게임 기획 과정" data-cat="분석 · 역기획" data-genre="액션 · RPG">
+<article class="devlog-entry note-card" id="note-74" data-tag="게임 개발자 양성 과정" data-cat="분석 · 역기획" data-genre="액션 · RPG">
     <div class="note-card-top"><span class="note-genre">액션 · RPG</span><time>2026-05-22</time></div>
-    <span class="note-project">게임 기획 과정 · 분석 · 역기획</span><h3 class="devlog-title">보스 몬스터 디자인 분석 — 「용과 같이 0」 쿠제</h3><p class="note-excerpt">첫 보스가 전투 방식을 가르치는 교육 장치라는 관점에서 봤습니다. 느린 패턴과 긴 딜레이로 진입 장벽을 낮추면서도, 체력이 깎이면 주황색 오오라를 띄워 강화 패턴으로 넘어가게 한 구조가 ‘쉬운데 지루하지 않게’ 만드는 답이었습니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 분석 · 역기획</span><h3 class="devlog-title">보스 몬스터 디자인 분석 — 「용과 같이 0」 쿠제</h3><p class="note-excerpt">첫 보스가 전투 방식을 가르치는 교육 장치라는 관점에서 봤습니다. 느린 패턴과 긴 딜레이로 진입 장벽을 낮추면서도, 체력이 깎이면 주황색 오오라를 띄워 강화 패턴으로 넘어가게 한 구조가 ‘쉬운데 지루하지 않게’ 만드는 답이었습니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">첫 보스가 전투 방식을 가르치는 교육 장치라는 관점에서 봤습니다. 느린 패턴과 긴 딜레이로 진입 장벽을 낮추면서도, 체력이 깎이면 주황색 오오라를 띄워 강화 패턴으로 넘어가게 한 구조가 ‘쉬운데 지루하지 않게’ 만드는 답이었습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260522_보스몬스터디자인분석_26_최지환.pdf" target="_blank" rel="noopener">분석 문서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260522_보스몬스터디자인분석_26_최지환.pdf" target="_blank" rel="noopener">분석 문서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-75" data-tag="게임 기획 과정" data-cat="분석 · 역기획" data-genre="MOBA">
+<article class="devlog-entry note-card" id="note-75" data-tag="게임 개발자 양성 과정" data-cat="분석 · 역기획" data-genre="MOBA">
     <div class="note-card-top"><span class="note-genre">MOBA</span><time>2026-05-21</time></div>
-    <span class="note-project">게임 기획 과정 · 분석 · 역기획</span><h3 class="devlog-title">챔피언 역기획서 — Dr.P</h3><p class="note-excerpt">4월에 설정만 잡았던 캐릭터를 구현 단위까지 내렸습니다. 스킬 레벨별 수치, 상태 12종 정의, 상태 전이 조건, 애니메이션 리소스 20종까지 적고 나서야 설정 문서와 개발이 받을 수 있는 문서가 어디서 갈리는지 알았습니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 분석 · 역기획</span><h3 class="devlog-title">챔피언 역기획서 — Dr.P</h3><p class="note-excerpt">4월에 설정만 잡았던 캐릭터를 구현 단위까지 내렸습니다. 스킬 레벨별 수치, 상태 12종 정의, 상태 전이 조건, 애니메이션 리소스 20종까지 적고 나서야 설정 문서와 개발이 받을 수 있는 문서가 어디서 갈리는지 알았습니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">4월에 설정만 잡았던 캐릭터를 구현 단위까지 내렸습니다. 스킬 레벨별 수치, 상태 12종 정의, 상태 전이 조건, 애니메이션 리소스 20종까지 적고 나서야 설정 문서와 개발이 받을 수 있는 문서가 어디서 갈리는지 알았습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260521_캐릭터디자인역기획서_26_최지환.pdf" target="_blank" rel="noopener">역기획서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260521_캐릭터디자인역기획서_26_최지환.pdf" target="_blank" rel="noopener">역기획서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-76" data-tag="게임 기획 과정" data-cat="분석 · 역기획" data-genre="MOBA">
+<article class="devlog-entry note-card" id="note-76" data-tag="게임 개발자 양성 과정" data-cat="분석 · 역기획" data-genre="MOBA">
     <div class="note-card-top"><span class="note-genre">MOBA</span><time>2026-05-20</time></div>
-    <span class="note-project">게임 기획 과정 · 분석 · 역기획</span><h3 class="devlog-title">캐릭터 디자인 분석 — LoL 5종</h3><p class="note-excerpt">우디르·카서스·트린다미어·브라이어·케일을 기획 의도 / 고유 플레이 컨셉 / 선택 이유 / 재미 요소 네 항목으로 갈라 봤습니다. 다섯 모두 ‘설정과 스킬 구조가 같은 말을 하고 있는가’를 기준으로 읽었습니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 분석 · 역기획</span><h3 class="devlog-title">캐릭터 디자인 분석 — LoL 5종</h3><p class="note-excerpt">우디르·카서스·트린다미어·브라이어·케일을 기획 의도 / 고유 플레이 컨셉 / 선택 이유 / 재미 요소 네 항목으로 갈라 봤습니다. 다섯 모두 ‘설정과 스킬 구조가 같은 말을 하고 있는가’를 기준으로 읽었습니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">우디르·카서스·트린다미어·브라이어·케일을 기획 의도 / 고유 플레이 컨셉 / 선택 이유 / 재미 요소 네 항목으로 갈라 봤습니다. 다섯 모두 ‘설정과 스킬 구조가 같은 말을 하고 있는가’를 기준으로 읽었습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260520_캐릭터디자인분석_26_최지환.pdf" target="_blank" rel="noopener">분석 문서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260520_캐릭터디자인분석_26_최지환.pdf" target="_blank" rel="noopener">분석 문서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-77" data-tag="게임 기획 과정" data-cat="시스템 · 데이터" data-genre="공통 기획 · 제작">
+<article class="devlog-entry note-card" id="note-77" data-tag="게임 개발자 양성 과정" data-cat="시스템 · 데이터" data-genre="공통 기획 · 제작">
     <div class="note-card-top"><span class="note-genre">공통 기획 · 제작</span><time>2026-05-14</time></div>
-    <span class="note-project">게임 기획 과정 · 시스템 · 데이터</span><h3 class="devlog-title">데이터 테이블 설계</h3><p class="note-excerpt">스탯 35종을 정의하고 캐릭터·스킬·스킬레벨·효과·아이템·장비·세트·제작 레시피 테이블을 외래키로 연결했습니다. 수치를 스킬 테이블에 직접 넣지 않고 skill_level로 분리한 것이 요점입니다 — 밸런싱할 때 한 곳만 고치면 되도록 하기 위해서입니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 시스템 · 데이터</span><h3 class="devlog-title">데이터 테이블 설계</h3><p class="note-excerpt">스탯 35종을 정의하고 캐릭터·스킬·스킬레벨·효과·아이템·장비·세트·제작 레시피 테이블을 외래키로 연결했습니다. 수치를 스킬 테이블에 직접 넣지 않고 skill_level로 분리한 것이 요점입니다 — 밸런싱할 때 한 곳만 고치면 되도록 하기 위해서입니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">스탯 35종을 정의하고 캐릭터·스킬·스킬레벨·효과·아이템·장비·세트·제작 레시피 테이블을 외래키로 연결했습니다. 수치를 스킬 테이블에 직접 넣지 않고 skill_level로 분리한 것이 요점입니다 — 밸런싱할 때 한 곳만 고치면 되도록 하기 위해서입니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260514_데이터테이블_최지환.xlsx" target="_blank" rel="noopener">설계 시트 (XLSX) ↗</a>
+    <a class="devlog-file" href="files/devlog/20260514_데이터테이블_최지환.xlsx" target="_blank" rel="noopener">설계 시트 (XLSX)<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-78" data-tag="게임 기획 과정" data-cat="시스템 · 데이터" data-genre="공통 기획 · 제작">
+<article class="devlog-entry note-card" id="note-78" data-tag="게임 개발자 양성 과정" data-cat="시스템 · 데이터" data-genre="공통 기획 · 제작">
     <div class="note-card-top"><span class="note-genre">공통 기획 · 제작</span><time>2026-05-14</time></div>
-    <span class="note-project">게임 기획 과정 · 시스템 · 데이터</span><h3 class="devlog-title">클래스 다이어그램 2차</h3><p class="note-excerpt">1차에서 시민과 경찰이 둘 다 ‘Civilion’으로 적혀 있던 것을 바로잡고, 감염(infects)·사살(shoot)·스폰(spawn) 관계선을 정리했습니다. 도시 클래스가 사람 목록을 들고 클리어 조건을 검사하는 구조로 책임을 나눴습니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 시스템 · 데이터</span><h3 class="devlog-title">클래스 다이어그램 2차</h3><p class="note-excerpt">1차에서 시민과 경찰이 둘 다 ‘Civilion’으로 적혀 있던 것을 바로잡고, 감염(infects)·사살(shoot)·스폰(spawn) 관계선을 정리했습니다. 도시 클래스가 사람 목록을 들고 클리어 조건을 검사하는 구조로 책임을 나눴습니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">1차에서 시민과 경찰이 둘 다 ‘Civilion’으로 적혀 있던 것을 바로잡고, 감염(infects)·사살(shoot)·스폰(spawn) 관계선을 정리했습니다. 도시 클래스가 사람 목록을 들고 클리어 조건을 검사하는 구조로 책임을 나눴습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260514_클래스다이어그램2_26(최지환).pdf" target="_blank" rel="noopener">다이어그램 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260514_클래스다이어그램2_26(최지환).pdf" target="_blank" rel="noopener">다이어그램 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-79" data-tag="게임 기획 과정" data-cat="시스템 · 데이터" data-genre="공통 기획 · 제작">
+<article class="devlog-entry note-card" id="note-79" data-tag="게임 개발자 양성 과정" data-cat="시스템 · 데이터" data-genre="공통 기획 · 제작">
     <div class="note-card-top"><span class="note-genre">공통 기획 · 제작</span><time>2026-05-13</time></div>
-    <span class="note-project">게임 기획 과정 · 시스템 · 데이터</span><h3 class="devlog-title">클래스 다이어그램 1차</h3><p class="note-excerpt">좀비 게임을 대상으로 사람·좀비·도시 클래스의 속성과 메서드를 처음 정리했습니다. 상속받는 두 클래스의 이름을 똑같이 적어둔 것을 다음 날 발견해 2차에서 고쳤습니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 시스템 · 데이터</span><h3 class="devlog-title">클래스 다이어그램 1차</h3><p class="note-excerpt">좀비 게임을 대상으로 사람·좀비·도시 클래스의 속성과 메서드를 처음 정리했습니다. 상속받는 두 클래스의 이름을 똑같이 적어둔 것을 다음 날 발견해 2차에서 고쳤습니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">좀비 게임을 대상으로 사람·좀비·도시 클래스의 속성과 메서드를 처음 정리했습니다. 상속받는 두 클래스의 이름을 똑같이 적어둔 것을 다음 날 발견해 2차에서 고쳤습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260513_클래스다이어그램_26(최지환).pdf" target="_blank" rel="noopener">다이어그램 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260513_클래스다이어그램_26(최지환).pdf" target="_blank" rel="noopener">다이어그램 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-80" data-tag="게임 기획 과정" data-cat="분석 · 역기획" data-genre="슈팅 · 아케이드">
+<article class="devlog-entry note-card" id="note-80" data-tag="게임 개발자 양성 과정" data-cat="분석 · 역기획" data-genre="슈팅 · 아케이드">
     <div class="note-card-top"><span class="note-genre">슈팅 · 아케이드</span><time>2026-05-12</time></div>
-    <span class="note-project">게임 기획 과정 · 분석 · 역기획</span><h3 class="devlog-title">고전 게임 역기획 — 갤러그</h3><p class="note-excerpt">갤러그를 17쪽 분량으로 역기획했습니다. 규칙이 단순한 게임일수록 왜 그 규칙이어야 했는지를 되짚기가 더 어렵다는 걸 느낀 작업입니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 분석 · 역기획</span><h3 class="devlog-title">고전 게임 역기획 — 갤러그</h3><p class="note-excerpt">갤러그를 17쪽 분량으로 역기획했습니다. 규칙이 단순한 게임일수록 왜 그 규칙이어야 했는지를 되짚기가 더 어렵다는 걸 느낀 작업입니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">갤러그를 17쪽 분량으로 역기획했습니다. 규칙이 단순한 게임일수록 왜 그 규칙이어야 했는지를 되짚기가 더 어렵다는 걸 느낀 작업입니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260512_고전게임역기획(갤러그)2_최지환.pdf" target="_blank" rel="noopener">역기획서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260512_고전게임역기획(갤러그)2_최지환.pdf" target="_blank" rel="noopener">역기획서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-81" data-tag="게임 기획 과정" data-cat="시스템 · 데이터" data-genre="액션 · RPG">
+<article class="devlog-entry note-card" id="note-81" data-tag="게임 개발자 양성 과정" data-cat="시스템 · 데이터" data-genre="액션 · RPG">
     <div class="note-card-top"><span class="note-genre">액션 · RPG</span><time>2026-05-07</time></div>
-    <span class="note-project">게임 기획 과정 · 시스템 · 데이터</span><h3 class="devlog-title">2D 리소스 구조 — 쿠키런: 킹덤</h3><p class="note-excerpt">레이어 9단을 정리하고 동적 레이어의 순서 결정 규칙을 뽑았습니다. Y축 정렬을 기본으로 두되 이펙트·데미지 숫자·UI는 예외로 고정하고, 사망한 캐릭터는 즉시 최하단으로 보냅니다. 규칙보다 예외를 어디에 둘지가 핵심이었습니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 시스템 · 데이터</span><h3 class="devlog-title">2D 리소스 구조 — 쿠키런: 킹덤</h3><p class="note-excerpt">레이어 9단을 정리하고 동적 레이어의 순서 결정 규칙을 뽑았습니다. Y축 정렬을 기본으로 두되 이펙트·데미지 숫자·UI는 예외로 고정하고, 사망한 캐릭터는 즉시 최하단으로 보냅니다. 규칙보다 예외를 어디에 둘지가 핵심이었습니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">레이어 9단을 정리하고 동적 레이어의 순서 결정 규칙을 뽑았습니다. Y축 정렬을 기본으로 두되 이펙트·데미지 숫자·UI는 예외로 고정하고, 사망한 캐릭터는 즉시 최하단으로 보냅니다. 규칙보다 예외를 어디에 둘지가 핵심이었습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260507_2D리소스구조_최지환.pdf" target="_blank" rel="noopener">구조 문서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260507_2D리소스구조_최지환.pdf" target="_blank" rel="noopener">구조 문서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-82" data-tag="게임 기획 과정" data-cat="UI · UX" data-genre="액션 · RPG">
+<article class="devlog-entry note-card" id="note-82" data-tag="게임 개발자 양성 과정" data-cat="UI · UX" data-genre="액션 · RPG">
     <div class="note-card-top"><span class="note-genre">액션 · RPG</span><time>2026-05-06</time></div>
-    <span class="note-project">게임 기획 과정 · UI · UX</span><h3 class="devlog-title">게임 UI 역기획서 — 몬길: STAR DIVE</h3><p class="note-excerpt">로비·성장·가챠·전투 네 화면의 UI 플로우와 요소별 기획 의도를 정리하고, 각 요소의 상태(기본 / 활성 / 쿨타임 / 비활성)를 정의했습니다. 장점만 적지 않고 ‘보스 게이지 색상 직관성 부족’, ‘파티 슬롯이 작아 전투 중 식별이 어려움’ 같은 단점도 함께 남겼습니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · UI · UX</span><h3 class="devlog-title">게임 UI 역기획서 — 몬길: STAR DIVE</h3><p class="note-excerpt">로비·성장·가챠·전투 네 화면의 UI 플로우와 요소별 기획 의도를 정리하고, 각 요소의 상태(기본 / 활성 / 쿨타임 / 비활성)를 정의했습니다. 장점만 적지 않고 ‘보스 게이지 색상 직관성 부족’, ‘파티 슬롯이 작아 전투 중 식별이 어려움’ 같은 단점도 함께 남겼습니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">로비·성장·가챠·전투 네 화면의 UI 플로우와 요소별 기획 의도를 정리하고, 각 요소의 상태(기본 / 활성 / 쿨타임 / 비활성)를 정의했습니다. 장점만 적지 않고 ‘보스 게이지 색상 직관성 부족’, ‘파티 슬롯이 작아 전투 중 식별이 어려움’ 같은 단점도 함께 남겼습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260506_게임UI역기획서_최지환.pdf" target="_blank" rel="noopener">역기획서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260506_게임UI역기획서_최지환.pdf" target="_blank" rel="noopener">역기획서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-83" data-tag="게임 기획 과정" data-cat="분석 · 역기획" data-genre="액션 · RPG">
+<article class="devlog-entry note-card" id="note-83" data-tag="게임 개발자 양성 과정" data-cat="분석 · 역기획" data-genre="액션 · RPG">
     <div class="note-card-top"><span class="note-genre">액션 · RPG</span><time>2026-05-04</time></div>
-    <span class="note-project">게임 기획 과정 · 분석 · 역기획</span><h3 class="devlog-title">게임 분석 — 이환</h3><p class="note-excerpt">전투(에스퍼 사이클)·육성(테트리스형 드라이브 모듈)·가챠(주사위 보드)·도시 생활 네 축을 분해했습니다. 픽뚫이 없고 천장 티켓이 100% 이월되는 설계가 일반적인 수집형과 무엇이 다른지를 표로 비교했습니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 분석 · 역기획</span><h3 class="devlog-title">게임 분석 — 이환</h3><p class="note-excerpt">전투(에스퍼 사이클)·육성(테트리스형 드라이브 모듈)·가챠(주사위 보드)·도시 생활 네 축을 분해했습니다. 픽뚫이 없고 천장 티켓이 100% 이월되는 설계가 일반적인 수집형과 무엇이 다른지를 표로 비교했습니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">전투(에스퍼 사이클)·육성(테트리스형 드라이브 모듈)·가챠(주사위 보드)·도시 생활 네 축을 분해했습니다. 픽뚫이 없고 천장 티켓이 100% 이월되는 설계가 일반적인 수집형과 무엇이 다른지를 표로 비교했습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260504_게임분석_이환_최지환.pdf" target="_blank" rel="noopener">분석 문서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260504_게임분석_이환_최지환.pdf" target="_blank" rel="noopener">분석 문서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-84" data-tag="게임 기획 과정" data-cat="콘텐츠 · 캐릭터" data-genre="전략 · 시뮬레이션">
+<article class="devlog-entry note-card" id="note-84" data-tag="게임 개발자 양성 과정" data-cat="콘텐츠 · 캐릭터" data-genre="전략 · 시뮬레이션">
     <div class="note-card-top"><span class="note-genre">전략 · 시뮬레이션</span><time>2026-04-15</time></div>
-    <span class="note-project">게임 기획 과정 · 콘텐츠 · 캐릭터</span><h3 class="devlog-title">신규 캐릭터 설정 — TFT 「Dr.P」</h3><p class="note-excerpt">자운 세계관에 없던 ‘외과 의사’ 직업과, 후반 메타로 갈수록 채택률이 떨어지는 암살자 역할군의 문제를 하나의 캐릭터로 묶었습니다. 출혈 피해의 일부가 아군 회복으로 돌아가는 패시브로 ‘치료와 살상이 같은 행위’라는 테마를 수치로 옮긴 것이 설계의 중심입니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 콘텐츠 · 캐릭터</span><h3 class="devlog-title">신규 캐릭터 설정 — TFT 「Dr.P」</h3><p class="note-excerpt">자운 세계관에 없던 ‘외과 의사’ 직업과, 후반 메타로 갈수록 채택률이 떨어지는 암살자 역할군의 문제를 하나의 캐릭터로 묶었습니다. 출혈 피해의 일부가 아군 회복으로 돌아가는 패시브로 ‘치료와 살상이 같은 행위’라는 테마를 수치로 옮긴 것이 설계의 중심입니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">자운 세계관에 없던 ‘외과 의사’ 직업과, 후반 메타로 갈수록 채택률이 떨어지는 암살자 역할군의 문제를 하나의 캐릭터로 묶었습니다. 출혈 피해의 일부가 아군 회복으로 돌아가는 패시브로 ‘치료와 살상이 같은 행위’라는 테마를 수치로 옮긴 것이 설계의 중심입니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260415_신규캐릭터설정_최지환.pdf" target="_blank" rel="noopener">설정 문서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260415_신규캐릭터설정_최지환.pdf" target="_blank" rel="noopener">설정 문서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-85" data-tag="게임 기획 과정" data-cat="기획 제안" data-genre="스토리 · 퍼즐">
+<article class="devlog-entry note-card" id="note-85" data-tag="게임 개발자 양성 과정" data-cat="기획 제안" data-genre="스토리 · 퍼즐">
     <div class="note-card-top"><span class="note-genre">스토리 · 퍼즐</span><time>2026-04-13</time></div>
-    <span class="note-project">게임 기획 과정 · 기획 제안</span><h3 class="devlog-title">제안서 작성 — Good Night 확장판</h3><p class="note-excerpt">열흘 전 제안서에 시장 분석·타겟 페르소나·경쟁작 비교·수익 모델·SWOT을 붙여 확장했습니다. Devotion·Inside·Edith Finch와 비교하면서 ‘퍼즐이 플래시백 발동 조건으로 작동하는 구조’를 우리만의 차별점으로 세울 수 있었습니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 기획 제안</span><h3 class="devlog-title">제안서 작성 — Good Night 확장판</h3><p class="note-excerpt">열흘 전 제안서에 시장 분석·타겟 페르소나·경쟁작 비교·수익 모델·SWOT을 붙여 확장했습니다. Devotion·Inside·Edith Finch와 비교하면서 ‘퍼즐이 플래시백 발동 조건으로 작동하는 구조’를 우리만의 차별점으로 세울 수 있었습니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">열흘 전 제안서에 시장 분석·타겟 페르소나·경쟁작 비교·수익 모델·SWOT을 붙여 확장했습니다. Devotion·Inside·Edith Finch와 비교하면서 ‘퍼즐이 플래시백 발동 조건으로 작동하는 구조’를 우리만의 차별점으로 세울 수 있었습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260413_제안서작성_단위평가_최지환.pdf" target="_blank" rel="noopener">제안서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260413_제안서작성_단위평가_최지환.pdf" target="_blank" rel="noopener">제안서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-86" data-tag="게임 기획 과정" data-cat="기획 제안" data-genre="스토리 · 퍼즐">
+<article class="devlog-entry note-card" id="note-86" data-tag="게임 개발자 양성 과정" data-cat="기획 제안" data-genre="스토리 · 퍼즐">
     <div class="note-card-top"><span class="note-genre">스토리 · 퍼즐</span><time>2026-04-09</time></div>
-    <span class="note-project">게임 기획 과정 · 기획 제안</span><h3 class="devlog-title">Good Night 노이즈 리스트</h3><p class="note-excerpt">제 제안서를 스스로 검증한 문서입니다. 선택지 시스템의 의도, 플래시백 발동 조건, 엔딩 전환 조건 세 가지가 명시되어 있지 않다는 것을 찾아 각각 완화 방안을 붙였습니다. 만든 사람이 자기 문서의 구멍을 찾는 연습이었고, 이후 기획서를 쓸 때 기준이 됐습니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 기획 제안</span><h3 class="devlog-title">Good Night 노이즈 리스트</h3><p class="note-excerpt">제 제안서를 스스로 검증한 문서입니다. 선택지 시스템의 의도, 플래시백 발동 조건, 엔딩 전환 조건 세 가지가 명시되어 있지 않다는 것을 찾아 각각 완화 방안을 붙였습니다. 만든 사람이 자기 문서의 구멍을 찾는 연습이었고, 이후 기획서를 쓸 때 기준이 됐습니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">제 제안서를 스스로 검증한 문서입니다. 선택지 시스템의 의도, 플래시백 발동 조건, 엔딩 전환 조건 세 가지가 명시되어 있지 않다는 것을 찾아 각각 완화 방안을 붙였습니다. 만든 사람이 자기 문서의 구멍을 찾는 연습이었고, 이후 기획서를 쓸 때 기준이 됐습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260409_Good Night_노이즈리스트_최지환.pdf" target="_blank" rel="noopener">노이즈 리스트 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260409_Good Night_노이즈리스트_최지환.pdf" target="_blank" rel="noopener">노이즈 리스트 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-87" data-tag="게임 기획 과정" data-cat="시스템 · 데이터" data-genre="공통 기획 · 제작">
+<article class="devlog-entry note-card" id="note-87" data-tag="게임 개발자 양성 과정" data-cat="시스템 · 데이터" data-genre="공통 기획 · 제작">
     <div class="note-card-top"><span class="note-genre">공통 기획 · 제작</span><time>2026-04-09</time></div>
-    <span class="note-project">게임 기획 과정 · 시스템 · 데이터</span><h3 class="devlog-title">호혜성 설계 연습</h3><p class="note-excerpt">유저와의 관계를 초·중·후반으로 나눠 요구와 보상의 균형을 설계했습니다. WoW 초창기의 ‘선 넘는 요구’와 배틀그라운드 초기 시즌패스의 ‘얕은 보상’을 반례로 놓고 각각 완화 방안을 붙였습니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 시스템 · 데이터</span><h3 class="devlog-title">호혜성 설계 연습</h3><p class="note-excerpt">유저와의 관계를 초·중·후반으로 나눠 요구와 보상의 균형을 설계했습니다. WoW 초창기의 ‘선 넘는 요구’와 배틀그라운드 초기 시즌패스의 ‘얕은 보상’을 반례로 놓고 각각 완화 방안을 붙였습니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">유저와의 관계를 초·중·후반으로 나눠 요구와 보상의 균형을 설계했습니다. WoW 초창기의 ‘선 넘는 요구’와 배틀그라운드 초기 시즌패스의 ‘얕은 보상’을 반례로 놓고 각각 완화 방안을 붙였습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260409_호혜성_최지환.pdf" target="_blank" rel="noopener">연습 문서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260409_호혜성_최지환.pdf" target="_blank" rel="noopener">연습 문서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-88" data-tag="게임 기획 과정" data-cat="분석 · 역기획" data-genre="전략 · 시뮬레이션">
+<article class="devlog-entry note-card" id="note-88" data-tag="게임 개발자 양성 과정" data-cat="분석 · 역기획" data-genre="전략 · 시뮬레이션">
     <div class="note-card-top"><span class="note-genre">전략 · 시뮬레이션</span><time>2026-04-09</time></div>
-    <span class="note-project">게임 기획 과정 · 분석 · 역기획</span><h3 class="devlog-title">USP 도출 — 전략 장르 3종</h3><p class="note-excerpt">Hearts of Iron IV · Civilization VI · RimWorld의 셀링 포인트를 각각 둘씩 뽑아 비교했습니다. 같은 전략 장르인데도 ‘실시간 규모’, ‘다수의 승리 조건’, ‘정해진 목표가 없음’으로 차별점이 완전히 갈린다는 것이 결론이었습니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 분석 · 역기획</span><h3 class="devlog-title">USP 도출 — 전략 장르 3종</h3><p class="note-excerpt">Hearts of Iron IV · Civilization VI · RimWorld의 셀링 포인트를 각각 둘씩 뽑아 비교했습니다. 같은 전략 장르인데도 ‘실시간 규모’, ‘다수의 승리 조건’, ‘정해진 목표가 없음’으로 차별점이 완전히 갈린다는 것이 결론이었습니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">Hearts of Iron IV · Civilization VI · RimWorld의 셀링 포인트를 각각 둘씩 뽑아 비교했습니다. 같은 전략 장르인데도 ‘실시간 규모’, ‘다수의 승리 조건’, ‘정해진 목표가 없음’으로 차별점이 완전히 갈린다는 것이 결론이었습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260409_USP도출_최지환.pdf" target="_blank" rel="noopener">분석 문서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260409_USP도출_최지환.pdf" target="_blank" rel="noopener">분석 문서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-89" data-tag="게임 기획 과정" data-cat="기획 제안" data-genre="스토리 · 퍼즐">
+<article class="devlog-entry note-card" id="note-89" data-tag="게임 개발자 양성 과정" data-cat="기획 제안" data-genre="스토리 · 퍼즐">
     <div class="note-card-top"><span class="note-genre">스토리 · 퍼즐</span><time>2026-04-03</time></div>
-    <span class="note-project">게임 기획 과정 · 기획 제안</span><h3 class="devlog-title">게임 제안서 — Good Night</h3><p class="note-excerpt">한나 아렌트의 ‘악의 평범성’을 테마로 잡은 인터랙티브 무비 퍼즐 공포 게임입니다. ‘어떤 선택을 해도 결말은 같다’는 구조 자체를 무력감이라는 미학의 장치로 쓰기로 하고, 코어 루프와 챕터별 사회적 메시지를 함께 설계했습니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 기획 제안</span><h3 class="devlog-title">게임 제안서 — Good Night</h3><p class="note-excerpt">한나 아렌트의 ‘악의 평범성’을 테마로 잡은 인터랙티브 무비 퍼즐 공포 게임입니다. ‘어떤 선택을 해도 결말은 같다’는 구조 자체를 무력감이라는 미학의 장치로 쓰기로 하고, 코어 루프와 챕터별 사회적 메시지를 함께 설계했습니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">한나 아렌트의 ‘악의 평범성’을 테마로 잡은 인터랙티브 무비 퍼즐 공포 게임입니다. ‘어떤 선택을 해도 결말은 같다’는 구조 자체를 무력감이라는 미학의 장치로 쓰기로 하고, 코어 루프와 챕터별 사회적 메시지를 함께 설계했습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260403_제안서_최지환.pdf" target="_blank" rel="noopener">제안서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260403_제안서_최지환.pdf" target="_blank" rel="noopener">제안서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-90" data-tag="게임 기획 과정" data-cat="분석 · 역기획" data-genre="전략 · 시뮬레이션">
+<article class="devlog-entry note-card" id="note-90" data-tag="게임 개발자 양성 과정" data-cat="분석 · 역기획" data-genre="전략 · 시뮬레이션">
     <div class="note-card-top"><span class="note-genre">전략 · 시뮬레이션</span><time>2026-03-31</time></div>
-    <span class="note-project">게임 기획 과정 · 분석 · 역기획</span><h3 class="devlog-title">테마와 메카닉스 분석 — 림월드</h3><p class="note-excerpt">메카닉스 12종을 나열한 뒤 계획·자원 순환·방어·캐릭터 관리 네 개를 핵심으로 추렸습니다. 스토리를 전면에 두지 않고 ‘이야기꾼’으로 난이도를 고르게 한 구조가, 플레이어를 제3자 관찰자 자리에 앉히는 장치라는 점이 인상적이었습니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 분석 · 역기획</span><h3 class="devlog-title">테마와 메카닉스 분석 — 림월드</h3><p class="note-excerpt">메카닉스 12종을 나열한 뒤 계획·자원 순환·방어·캐릭터 관리 네 개를 핵심으로 추렸습니다. 스토리를 전면에 두지 않고 ‘이야기꾼’으로 난이도를 고르게 한 구조가, 플레이어를 제3자 관찰자 자리에 앉히는 장치라는 점이 인상적이었습니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">메카닉스 12종을 나열한 뒤 계획·자원 순환·방어·캐릭터 관리 네 개를 핵심으로 추렸습니다. 스토리를 전면에 두지 않고 ‘이야기꾼’으로 난이도를 고르게 한 구조가, 플레이어를 제3자 관찰자 자리에 앉히는 장치라는 점이 인상적이었습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260331_테마와메카닉스분석_최지환.pdf" target="_blank" rel="noopener">분석 문서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260331_테마와메카닉스분석_최지환.pdf" target="_blank" rel="noopener">분석 문서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-91" data-tag="게임 기획 과정" data-cat="분석 · 역기획" data-genre="생활 · 시뮬레이션">
+<article class="devlog-entry note-card" id="note-91" data-tag="게임 개발자 양성 과정" data-cat="분석 · 역기획" data-genre="생활 · 시뮬레이션">
     <div class="note-card-top"><span class="note-genre">생활 · 시뮬레이션</span><time>2026-03-29</time></div>
-    <span class="note-project">게임 기획 과정 · 분석 · 역기획</span><h3 class="devlog-title">게임 분석 — 두근두근타운(Hertopia)</h3><p class="note-excerpt">생활 시뮬레이션의 핵심 루프(NPC 의뢰 → 재료 수급 → 가구 제작 → 보상)를 정리하고, 반복 퀘스트와 느린 이동이 초반 템포를 떨어뜨린다고 봤습니다. 다만 BM에 차량이 있는 것을 보고, 이동 수단을 일부러 수익화 지점으로 남겨둔 설계일 수 있다고 판단했습니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 분석 · 역기획</span><h3 class="devlog-title">게임 분석 — 두근두근타운(Hertopia)</h3><p class="note-excerpt">생활 시뮬레이션의 핵심 루프(NPC 의뢰 → 재료 수급 → 가구 제작 → 보상)를 정리하고, 반복 퀘스트와 느린 이동이 초반 템포를 떨어뜨린다고 봤습니다. 다만 BM에 차량이 있는 것을 보고, 이동 수단을 일부러 수익화 지점으로 남겨둔 설계일 수 있다고 판단했습니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">생활 시뮬레이션의 핵심 루프(NPC 의뢰 → 재료 수급 → 가구 제작 → 보상)를 정리하고, 반복 퀘스트와 느린 이동이 초반 템포를 떨어뜨린다고 봤습니다. 다만 BM에 차량이 있는 것을 보고, 이동 수단을 일부러 수익화 지점으로 남겨둔 설계일 수 있다고 판단했습니다.</p></details>
-    <a class="devlog-file" href="files/devlog/20260329_두근두근타운(Hertopia)분석_최지환.pdf" target="_blank" rel="noopener">분석 문서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/20260329_두근두근타운(Hertopia)분석_최지환.pdf" target="_blank" rel="noopener">분석 문서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article>
-<article class="devlog-entry note-card" id="note-92" data-tag="게임 기획 과정" data-cat="회고 · 정리" data-genre="여러 장르">
+<article class="devlog-entry note-card" id="note-92" data-tag="게임 개발자 양성 과정" data-cat="회고 · 정리" data-genre="여러 장르">
     <div class="note-card-top"><span class="note-genre">여러 장르</span><time>2026-03-26</time></div>
-    <span class="note-project">게임 기획 과정 · 회고 · 정리</span><h3 class="devlog-title">베스트 게임 5 선정</h3><p class="note-excerpt">마인크래프트 · Hearts of Iron IV · 림월드 · Barony · 리그 오브 레전드를 고르고 왜 좋았는지 적었습니다. 지금 다시 보면 자유도와 ‘플레이어가 스스로 이야기를 만드는 구조’에 반복해서 끌린다는 게 보입니다. 이후 기획 취향의 출발점입니다.</p>
+    <span class="note-project">게임 개발자 양성 과정 · 회고 · 정리</span><h3 class="devlog-title">베스트 게임 5 선정</h3><p class="note-excerpt">마인크래프트 · Hearts of Iron IV · 림월드 · Barony · 리그 오브 레전드를 고르고 왜 좋았는지 적었습니다. 지금 다시 보면 자유도와 ‘플레이어가 스스로 이야기를 만드는 구조’에 반복해서 끌린다는 게 보입니다. 이후 기획 취향의 출발점입니다.</p>
     <details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">마인크래프트 · Hearts of Iron IV · 림월드 · Barony · 리그 오브 레전드를 고르고 왜 좋았는지 적었습니다. 지금 다시 보면 자유도와 ‘플레이어가 스스로 이야기를 만드는 구조’에 반복해서 끌린다는 게 보입니다. 이후 기획 취향의 출발점입니다.</p></details>
-    <a class="devlog-file" href="files/devlog/최지환_베스트 게임 5 선정.pdf" target="_blank" rel="noopener">정리 문서 PDF ↗</a>
+    <a class="devlog-file" href="files/devlog/최지환_베스트 게임 5 선정.pdf" target="_blank" rel="noopener">정리 문서 PDF<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </article></div><p class="devlog-empty" id="devlogEmpty" hidden>조건에 맞는 글이 없습니다. 다른 장르를 고르거나 필터를 초기화해 보세요.</p>
   </div></section>
 
@@ -1560,7 +1660,7 @@
     <div class="wrap">
       <div class="foot-bottom">
         <span>© 2026 최지환. 문서는 최지환이 작성했으며, 언급된 게임과 상표의 권리는 각 권리자에게 있습니다.</span>
-        <span><a href="#top">맨 위로 ↑</a></span>
+        <span><a href="#top">맨 위로 ↑<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></span>
       </div>
     </div>
   </footer>

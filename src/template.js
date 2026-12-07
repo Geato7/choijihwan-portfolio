@@ -20,6 +20,24 @@ const esc = (v) =>
     .replace(/"/g, "&quot;");
 
 const attr = (v) => esc(v);
+const ICONS = {
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6.5 8-6.5s8 2.5 8 6.5"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  note:'<path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h6"/>',
+  pad:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r=".8"/><circle cx="18" cy="14" r=".8"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  up:'<path d="M12 19V5M5 12l7-7 7 7"/>',
+  down:'<path d="M12 5v14M5 12l7 7 7-7"/>',
+  arrow:'<path d="M7 17 17 7M8 7h9v9"/>',
+  file:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 14h6M9 18h4"/>',
+};
+const ico = (name) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+const YT_ICON = '<svg class="ico ico-yt" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#ff0033"/><path d="M10 8.8v6.4l5.5-3.2z" fill="#fff"/></svg>';
+// 본문 링크·버튼 끝의 화살표 글자를 아이콘으로 바꾼다
+const arrowsToIcons = (html) => html
+  .replace(/\s*↗(?=\s*<\/(a|button)>)/g, ico("arrow"))
+  .replace(/\s*↓(?=\s*<\/(a|button)>)/g, ico("down"))
+  .replace(/\s*↑(?=\s*<\/(a|button)>)/g, ico("up"));
 
 // 비어 있는 항목은 렌더하지 않는다 (에디터에서 지우면 사이트에서도 사라지도록)
 const has = (v) => Array.isArray(v) ? v.length > 0 : !!v;
@@ -470,16 +488,17 @@ function compactHome(content) {
   const p=content.profile, h=content.hero, ph=content.playHistory;
   const selected=(content.site.homeProjectIds||[]).map(id=>content.projects.find(x=>x.id===id)).filter(Boolean);
   const heading=(num,title,link)=>'<div class="overview-heading"><h2><span>'+num+'</span>'+title+'</h2>'+(link||'')+'</div>';
+  const videoIds=content.projects.flatMap(x=>(x.videos||[]).map(v=>v.youtubeId)).filter(Boolean);
   const projectCards=selected.map((x,i)=>{
     const image=x.thumb||x.wideShot?.src||x.gallery?.[0]?.src;
-    const platform=x.id==='flower-shop-tycoon'?'ROBLOX · 개발 중':x.id==='flower-rush'?'ZEPETO WORLD · 출시':x.id==='belief'?'AI 해커톤 · 콘텐츠 기획':x.id==='aftermath'?'협동 디펜스 · 레벨 설계':x.id==='sos'?'로그라이트 RPG · 마케팅':'노벨 어드벤처 · 시나리오';
-    return '<a class="overview-project pastel-'+i+'" href="projects/'+attr(x.id)+'.html"><span class="project-arrow" aria-hidden="true">↗</span><div class="overview-project-image">'+(image?'<img src="'+attr(image)+'" alt="" loading="lazy">':'')+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(platform)+'</p></a>';
+    const platform=x.id==='flower-shop-tycoon'?'ROBLOX · 출시':x.id==='flower-rush'?'ZEPETO WORLD · 출시':x.id==='belief'?'AI 해커톤 · 콘텐츠 기획':x.id==='aftermath'?'협동 디펜스 · 레벨 설계':x.id==='sos'?'로그라이트 RPG · 마케팅':'노벨 어드벤처 · 시나리오';
+    return '<a class="overview-project pastel-'+i+'" href="projects/'+attr(x.id)+'.html"><span class="project-arrow" aria-hidden="true">'+ico('arrow')+'</span><div class="overview-project-image">'+(image?'<img src="'+attr(image)+'" alt="" loading="lazy">':'')+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(platform)+'</p></a>';
   }).join('');
   const charts=ph.genreGroups.map(g=>{const count=ph.table.rows.filter(r=>ph.gameGenres[r[1]]===g.id).length;return '<a class="overview-genre" href="play.html?genre='+attr(g.id)+'" data-home-genre="'+attr(g.id)+'"><span>'+esc(g.label)+'</span><div><i style="background:'+attr(g.color)+';width:'+count/21*100+'%"></i></div><b>'+count+'개</b></a>';}).join('');
-  return '<div class="portfolio-overview wrap"><section class="overview-hero" id="home"><div class="overview-identity"><img src="'+attr(p.portrait)+'" alt="최지환 프로필 사진" width="90" height="120"><div><div class="eyebrow">GAME DESIGNER PORTFOLIO</div><h1>최지환 · 게임 기획자</h1><p>풍부한 프로젝트 경험과<br>비즈니스 중국어 역량을 갖춘 게임 기획자.</p><a class="btn btn-primary overview-resume" href="'+attr(p.resume)+'" target="_blank" rel="noopener">이력서 · 자기소개서 PDF 보기 ↗</a></div></div><div class="overview-facts"><p><span>EXPERIENCE</span>'+esc(p.residence)+' · '+esc(p.duration)+'</p><p><span>LANGUAGE</span>중국어 회화 · 비즈니스 중국어 활용</p><a href="#about-me">나에 대해 알아보기 ↗</a></div></section>'+
+  return '<div class="portfolio-overview wrap"><section class="overview-hero" id="home"><div class="overview-identity"><img src="'+attr(p.portrait)+'" alt="최지환 프로필 사진" width="90" height="120"><div><div class="eyebrow">GAME DESIGNER PORTFOLIO</div><h1>최지환</h1><p>풍부한 프로젝트 경험과<br>비즈니스 중국어 역량을 갖춘 게임 기획자.</p>'+(videoIds.length?'<a class="btn overview-yt" href="https://www.youtube.com/watch_videos?video_ids='+attr(videoIds.join(','))+'" target="_blank" rel="noopener" title="게임 제작 영상 재생목록 (YouTube)">'+YT_ICON+'<span>게임 제작 영상 모아보기</span><b>'+videoIds.length+'</b></a>':'')+'</div></div><div class="overview-facts"><p><span>EXPERIENCE</span>프로젝트 7건 · 출시작 2건</p><p><span>LANGUAGE</span>중국어 회화 · 비즈니스 중국어 활용</p><a href="#about-me">나에 대해 알아보기 ↓</a></div></section>'+
   '<section class="overview-section" id="projects">'+heading('01','프로젝트 · 활동 경력','<a href="projects.html">전체 프로젝트 보기 ↗</a>')+'<div class="overview-projects">'+projectCards+'</div></section>'+
   '<section class="overview-section overview-tools" id="toolkit">'+heading('02','주요 도구 및 환경','<a href="#about-me">작업 방식 알아보기 ↗</a>')+'<div class="overview-tool-grid">'+p.skills.map((g,i)=>'<div class="overview-tool-category" id="skill-group-'+i+'"><h3>'+esc(g.title)+'</h3><div>'+g.tools.map(tool=>'<a class="overview-tool" href="#skill-detail-'+i+'"><span class="tool-icon-wrap"><img src="assets/tools/'+attr(p.toolIcons[tool])+'.svg" width="30" height="30" alt="" loading="lazy"></span><span>'+esc(tool)+'</span></a>').join('')+'</div></div>').join('')+'</div></section>'+
-  '<div class="overview-bottom"><section class="overview-section" id="education">'+heading('03','교육 사항')+'<div class="overview-education"><article><h3>게임 기획 과정</h3><p>기획 · 팀 프로젝트 · 제작 경험</p><span>수료</span></article><article><h3>상명대학교</h3><p>연극 · 디지털콘텐츠 전공</p><span>2020.03–2026.02 · 졸업</span></article></div><a class="overview-detail-link" href="'+attr(p.resume)+'" target="_blank" rel="noopener">교육 및 활동 이력 자세히 보기 ↗</a></section>'+
+  '<div class="overview-bottom"><section class="overview-section" id="education">'+heading('03','교육 사항')+'<div class="overview-education"><article><h3>게임 개발자 양성 과정</h3><p>경일 게임 아카데미 · 게임 기획</p><span>2026.03–2026.09 · 수료</span></article><article><h3>상명대학교</h3><p>연극 · 디지털콘텐츠 전공</p><span>2020.03–2026.02 · 졸업</span></article></div><a class="overview-detail-link" href="'+attr(p.resume)+'" target="_blank" rel="noopener">교육 및 활동 이력 자세히 보기 ↗</a></section>'+
   '<section class="overview-section" id="experience">'+heading('04','나의 게임 경험','<a href="play.html">전체 기록 ↗</a>')+'<div class="overview-platforms" role="group" aria-label="게임 경험 플랫폼"><button type="button" data-home-platform="" aria-pressed="true">전체</button>'+['온라인','모바일','그 외'].map(name=>'<button type="button" data-home-platform="'+name+'" aria-pressed="false">'+(name==='그 외'?'기타':name)+'</button>').join('')+'</div><div class="overview-stats">'+ph.stats.slice(0,3).map(x=>'<a href="play.html"><strong>'+esc(x.num)+'</strong><span>'+esc(x.label)+'</span></a>').join('')+'</div><div class="overview-genres">'+charts+'</div><p class="overview-chart-note" id="homeChartNote" aria-live="polite">장르별 플레이 타이틀 수 · 막대를 클릭해 기록 보기</p></section></div>'+
   '<section class="overview-section overview-about" id="about-me">'+heading('05','나에 대해 알아보기')+'<p>'+esc(p.intro)+'</p><div class="overview-story">'+p.chapters.map(x=>'<article><span>'+esc(x.label)+'</span><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p></article>').join('')+'</div><div class="overview-methods">'+p.skills.map((g,i)=>'<details id="skill-detail-'+i+'"><summary>'+esc(g.title)+'<span>+</span></summary><p>'+esc(g.description)+' · '+g.tools.map(esc).join(', ')+'</p></details>').join('')+'</div></section></div>';
 }
@@ -552,7 +571,7 @@ function siteFooter(c) {
     <div class="wrap">
       <div class="foot-bottom">
         <span>${esc(c.copyright)}</span>
-        <span><a href="#top">${esc(c.backToTop || "맨 위로 ↑")}</a></span>
+        <span><a href="#top">${esc(c.backToTop || "맨 위로")}${ico("up")}</a></span>
       </div>
     </div>
   </footer>`;
@@ -609,7 +628,7 @@ export function sitePages(content) {
   return pages;
 }
 
-function navBar(content, prefix, current) {
+function navItems(content) {
   const { site, devlog } = content;
   const items = [
     ["index", site.homeNavLabel || "소개", "index.html"],
@@ -618,11 +637,26 @@ function navBar(content, prefix, current) {
   if (devlogCount(content)) items.push(["devlog", (devlog && devlog.navLabel) || "기획 노트", "notes.html"]);
   if (playCount(content)) items.push(["play", (content.playHistory && content.playHistory.navLabel) || "게임 경험", "play.html"]);
   items.push(["contact", site.contactNavLabel || "연락처", "contact.html"]);
+  return items;
+}
 
-  return items
+function navBar(content, prefix, current) {
+  return navItems(content)
     .map(([key, label, href]) =>
-      `      <a href="${attr(prefix + href)}"${key === current ? ' class="current" aria-current="page"' : ""}>${esc(label)}</a>`)
+      `      <a class="nav-${key}${key === current ? " current" : ""}" href="${attr(prefix + href)}"${key === current ? ' aria-current="page"' : ""}>${esc(label)}</a>`)
     .join("\n");
+}
+
+const DOCK_ICONS = { index: "user", projects: "grid", devlog: "note", play: "pad", contact: "mail" };
+// 오른쪽 고정 아이콘 바 — 어느 페이지에서든 주요 페이지와 맨 위로 바로 이동
+function sideDock(content, prefix, current) {
+  const links = navItems(content).map(([key, label, href]) =>
+    `  <a href="${attr(prefix + href)}" data-tip="${attr(label)}" aria-label="${attr(label)}"${key === current ? ' class="current" aria-current="page"' : ""}>${ico(DOCK_ICONS[key])}</a>`);
+  return `<nav class="side-dock" aria-label="빠른 이동">
+${links.join("\n")}
+  <hr>
+  <a href="#top" data-tip="맨 위로" aria-label="맨 위로">${ico("up")}</a>
+</nav>`;
 }
 
 /* ── 페이지 한 장 ────────────────────────────────────────────── */
@@ -706,6 +740,7 @@ ${o.withGame ? gameCss() : ""}
 ${navBar(content, prefix, o.nav)}
     </nav>
     <div class="nav-actions">
+${content.profile && content.profile.resume ? `      <a class="nav-pdf" href="${attr(prefix + content.profile.resume)}" target="_blank" rel="noopener" title="이력서 · 자기소개서 PDF">${ico("file")}<span>이력서 PDF</span></a>` : ""}
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="밝은 화면 / 어두운 화면 전환" title="밝게 / 어둡게">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4.2"></circle>
@@ -721,10 +756,11 @@ ${navBar(content, prefix, o.nav)}
     </div>
   </div>
 </header>
+${sideDock(content, prefix, o.nav)}
 
 <main>
 
-${o.body}
+${arrowsToIcons(o.body)}
 
 ${siteFooter(contact)}
 

@@ -608,6 +608,96 @@
 .experience-visuals>figure{min-width:0}@media(max-width:760px){.platform-chart{grid-template-columns:minmax(0,150px) minmax(0,1fr)}}
   .play-heading .cta-row{margin:18px 0 28px;}
 
+/* ---------------------------------------------------------------
+   2026-12 리디자인: 진한 글씨, 섹션별 파스텔, 아이콘 버튼, 오른쪽 고정 바
+   --------------------------------------------------------------- */
+:root[data-theme="light"]{--text:#152033;--text-dim:#2f3c55;--text-faint:#46546e;--border:#d8dfea}
+:root[data-theme="dark"]{--text-dim:#e2e2e2;--text-faint:#c4c4c4}
+.ico{width:1.05em;height:1.05em;flex-shrink:0;display:inline-block;vertical-align:-.15em}
+.btn{display:inline-flex;align-items:center;gap:8px}
+a .ico{margin-left:5px}.btn .ico,.nav-pdf .ico,.side-dock .ico,.overview-yt .ico,.project-arrow .ico{margin-left:0}
+
+/* 오른쪽 위 PDF 탭 */
+.nav-pdf{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:8px;background:var(--solid);color:var(--solid-text);font-size:13px;font-weight:600;transition:background .2s}
+.nav-pdf:hover{background:var(--solid-hover)}.nav-pdf .ico{width:17px;height:17px}
+
+/* 오른쪽 고정 아이콘 바 */
+.side-dock{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:4px;padding:7px;border:1px solid var(--border);border-radius:16px;background:var(--nav-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 28px rgba(21,32,51,.10)}
+.side-dock a{position:relative;width:42px;height:42px;display:grid;place-items:center;border-radius:11px;color:var(--text-dim);transition:background .15s,color .15s}
+.side-dock a:hover{background:var(--bg-alt);color:var(--text)}
+.side-dock a.current{background:var(--solid);color:var(--solid-text)}
+.side-dock .ico{width:20px;height:20px}
+.side-dock hr{border:0;border-top:1px solid var(--border);margin:3px 7px}
+.side-dock a::after{content:attr(data-tip);position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;font-weight:600;padding:5px 10px;border-radius:7px;background:var(--solid);color:var(--solid-text);opacity:0;pointer-events:none;transition:opacity .15s}
+.side-dock a:hover::after,.side-dock a:focus-visible::after{opacity:1}
+@media(min-width:761px) and (max-width:1640px){main{padding-right:76px}}
+@media(max-width:760px){.side-dock{top:auto;bottom:12px;right:50%;transform:translateX(50%);flex-direction:row}.side-dock hr{border-top:0;border-left:1px solid var(--border);margin:7px 3px}.side-dock a::after{display:none}main{padding-bottom:80px}.nav-pdf span{display:none}.nav-pdf{padding:0 10px}}
+@media print{.side-dock,.nav-pdf{display:none !important}}
+
+/* 홈: 섹션마다 다른 파스텔 판 */
+.portfolio-overview{--sec-projects:#efeafb;--sec-tools:#e4f4ec;--sec-edu:#e4eefb;--sec-play:#fbe8f0;--sec-about:#faf2dc;
+  --ink-projects:#5b45ad;--ink-tools:#23805a;--ink-edu:#2f63a8;--ink-play:#b03f70;--ink-about:#94700f}
+:root[data-theme="dark"] .portfolio-overview{--sec-projects:#2a2440;--sec-tools:#173429;--sec-edu:#1b2b3d;--sec-play:#37222f;--sec-about:#34301c;
+  --ink-projects:#bcaef3;--ink-tools:#86d6b1;--ink-edu:#97bff0;--ink-play:#f2a8c7;--ink-about:#e6c972}
+.overview-section{border-top:0;border-radius:18px;padding:28px 30px 30px;margin-top:18px}
+#projects{background:var(--sec-projects);--ink:var(--ink-projects)}
+#toolkit{background:var(--sec-tools);--ink:var(--ink-tools)}
+#education{background:var(--sec-edu);--ink:var(--ink-edu)}
+#experience{background:var(--sec-play);--ink:var(--ink-play)}
+#about-me{background:var(--sec-about);--ink:var(--ink-about)}
+.overview-bottom{gap:18px}.overview-bottom>.overview-section{margin-top:18px}
+.overview-heading h2{font-size:24px;font-weight:700}
+.overview-heading h2>span{color:var(--ink);font-weight:700}
+.overview-heading>a{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:var(--bg);color:var(--text);font-size:13px;font-weight:600;border:1px solid transparent;transition:border-color .2s}
+.overview-heading>a:hover{border-color:var(--ink)}.overview-heading>a .ico{color:var(--ink);margin:0}
+.overview-project,.overview-project.pastel-0,.overview-project.pastel-1,.overview-project.pastel-2,.overview-project.pastel-3,.overview-project.pastel-4,.overview-project.pastel-5{background:var(--bg);border-color:transparent}
+.overview-project:hover{border-color:var(--ink)}
+.overview-project h3{font-size:15px;font-weight:700}.overview-project p{font-size:12px;color:var(--text-dim);font-weight:500}
+.project-arrow{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;right:10px;top:10px;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}.project-arrow .ico{width:15px;height:15px}
+.overview-tool-category h3{font-size:13px;font-weight:700;color:var(--ink)}
+.overview-tool{font-size:12px;font-weight:500}.overview-tool .tool-icon-wrap{background:var(--bg);border-color:transparent}
+.overview-education{background:var(--bg);border-color:transparent}
+.overview-education h3{font-size:16px}.overview-education p{font-size:14px;color:var(--text);font-weight:500}.overview-education span{font-size:12px;color:var(--text-dim)}
+.overview-detail-link{font-size:13px;color:var(--text);font-weight:600;display:inline-flex;align-items:center}.overview-detail-link .ico{color:var(--ink)}
+.overview-platforms button{font-size:12px;font-weight:600;color:var(--text-dim);border-color:transparent}
+.overview-platforms button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.overview-stats>a{background:var(--bg);border-color:transparent}.overview-stats strong{font-size:21px;color:var(--ink)}.overview-stats span{font-size:11px}
+.overview-genre{font-size:12px;font-weight:500}.overview-genre b{font-size:12px}.overview-genre>div{background:var(--bg)}
+.overview-chart-note{font-size:12px;color:var(--text-dim)}
+.overview-about>p{font-size:15px;color:var(--text)}
+.overview-story article{background:var(--bg)}.overview-story article>span{font-size:12px;color:var(--ink);font-weight:600}.overview-story h3{font-size:18px}.overview-story p{font-size:14px}
+.overview-methods details{background:var(--bg);border-color:transparent}.overview-methods summary{font-size:14px;font-weight:600}.overview-methods details p{font-size:13px}
+
+/* 홈 히어로 */
+.overview-hero h1{font-size:clamp(30px,3.4vw,46px);font-weight:800}
+.overview-hero p{font-size:17px;color:var(--text);font-weight:500}
+.overview-hero .eyebrow{font-size:12px;font-weight:600;color:var(--solid)}
+.overview-facts{border-left:3px solid var(--solid)}
+.overview-facts p{font-size:15px;font-weight:600;color:var(--text)}
+.overview-facts p>span{font-size:11px;font-weight:600;color:var(--text-faint)}
+.overview-facts>a{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:4px}.overview-facts>a .ico{margin:0}
+.overview-yt{margin-top:16px;padding:9px 14px 9px 11px;font-size:13px;font-weight:600;border:1px solid var(--border);background:var(--bg);color:var(--text)}
+.overview-yt:hover{border-color:#ff0033}.overview-yt .ico-yt{width:24px;height:24px}
+.overview-yt b{font-size:11px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;display:grid;place-items:center;background:var(--bg-alt);color:var(--text-dim)}
+@media(max-width:760px){.overview-section{padding:22px 18px;border-radius:14px}.overview-facts{border-left:0}.overview-hero p{font-size:14px}}
+.overview-heading>a{white-space:nowrap;flex-shrink:0}
+@media(max-width:760px){.overview-heading h2{font-size:19px;gap:9px}.overview-heading h2>span{font-size:17px}.overview-heading>a{font-size:12px;padding:6px 10px}}
+/* 상단 탭: 페이지마다 다른 파스텔 색 */
+.nav-links{--tab-index:#e4eefb;--tab-projects:#efeafb;--tab-devlog:#e4f4ec;--tab-play:#fbe8f0;--tab-contact:#faf2dc;
+  --tabk-index:#2f63a8;--tabk-projects:#5b45ad;--tabk-devlog:#23805a;--tabk-play:#b03f70;--tabk-contact:#94700f;gap:8px}
+:root[data-theme="dark"] .nav-links{--tab-index:#1b2b3d;--tab-projects:#2a2440;--tab-devlog:#173429;--tab-play:#37222f;--tab-contact:#34301c;
+  --tabk-index:#97bff0;--tabk-projects:#bcaef3;--tabk-devlog:#86d6b1;--tabk-play:#f2a8c7;--tabk-contact:#e6c972}
+.nav-links a{padding:6px 14px;border-radius:999px;font-weight:600;color:var(--text);transition:background .15s,color .15s}
+.nav-links a.current{border-bottom:0;padding-bottom:6px;color:#fff}
+.nav-index{background:var(--tab-index)}.nav-index:hover,.nav-index.current{background:var(--tabk-index)}
+.nav-projects{background:var(--tab-projects)}.nav-projects:hover,.nav-projects.current{background:var(--tabk-projects)}
+.nav-devlog{background:var(--tab-devlog)}.nav-devlog:hover,.nav-devlog.current{background:var(--tabk-devlog)}
+.nav-play{background:var(--tab-play)}.nav-play:hover,.nav-play.current{background:var(--tabk-play)}
+.nav-contact{background:var(--tab-contact)}.nav-contact:hover,.nav-contact.current{background:var(--tabk-contact)}
+.nav-links a:hover{color:#fff}
+:root[data-theme="dark"] .nav-links a.current,:root[data-theme="dark"] .nav-links a:hover{color:#10131a}
+@media(max-width:760px){.nav-links{gap:0}.nav-links.open{padding:8px 16px}.nav-links a{border-radius:10px;margin:4px 0;border-top:0;padding:12px 16px}}
+
 </style>
 </head>
 <body>
@@ -616,13 +706,14 @@
   <div class="nav-inner">
     <a class="logo" href="../index.html">최지환</a>
     <nav class="nav-links" id="navLinks">
-      <a href="../index.html">소개</a>
-      <a href="../projects.html" class="current" aria-current="page">프로젝트</a>
-      <a href="../notes.html">기획 노트</a>
-      <a href="../play.html">게임 경험</a>
-      <a href="../contact.html">연락처</a>
+      <a class="nav-index" href="../index.html">소개</a>
+      <a class="nav-projects current" href="../projects.html" aria-current="page">프로젝트</a>
+      <a class="nav-devlog" href="../notes.html">기획 노트</a>
+      <a class="nav-play" href="../play.html">게임 경험</a>
+      <a class="nav-contact" href="../contact.html">연락처</a>
     </nav>
     <div class="nav-actions">
+      <a class="nav-pdf" href="../files/최지환_이력서_자기소개서.pdf?v=20261207c" target="_blank" rel="noopener" title="이력서 · 자기소개서 PDF"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 14h6M9 18h4"/></svg><span>이력서 PDF</span></a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="밝은 화면 / 어두운 화면 전환" title="밝게 / 어둡게">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4.2"></circle>
@@ -638,6 +729,15 @@
     </div>
   </div>
 </header>
+<nav class="side-dock" aria-label="빠른 이동">
+  <a href="../index.html" data-tip="소개" aria-label="소개"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6.5 8-6.5s8 2.5 8 6.5"/></svg></a>
+  <a href="../projects.html" data-tip="프로젝트" aria-label="프로젝트" class="current" aria-current="page"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></a>
+  <a href="../notes.html" data-tip="기획 노트" aria-label="기획 노트"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4M8 12h8M8 16h6"/></svg></a>
+  <a href="../play.html" data-tip="게임 경험" aria-label="게임 경험"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11.5" r=".8"/><circle cx="18" cy="14" r=".8"/></svg></a>
+  <a href="../contact.html" data-tip="연락처" aria-label="연락처"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+  <hr>
+  <a href="#top" data-tip="맨 위로" aria-label="맨 위로"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+</nav>
 
 <main>
 
@@ -727,8 +827,8 @@
       </div>
 
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://chlgmlwo.github.io/belief/" target="_blank" rel="noopener">웹 빌드 플레이하기 ↗</a>
-        <a class="btn btn-outline" href="../files/BELIEF_포트폴리오_최지환.pdf" target="_blank" rel="noopener">포트폴리오 전체 보기 (PDF) ↗</a>
+        <a class="btn btn-primary" href="https://chlgmlwo.github.io/belief/" target="_blank" rel="noopener">웹 빌드 플레이하기<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="btn btn-outline" href="../files/BELIEF_포트폴리오_최지환.pdf" target="_blank" rel="noopener">포트폴리오 전체 보기 (PDF)<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
     </div>
   </section>
@@ -753,7 +853,7 @@
     <div class="wrap">
       <div class="foot-bottom">
         <span>© 2026 최지환. 문서는 최지환이 작성했으며, 언급된 게임과 상표의 권리는 각 권리자에게 있습니다.</span>
-        <span><a href="#top">맨 위로 ↑</a></span>
+        <span><a href="#top">맨 위로 ↑<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></span>
       </div>
     </div>
   </footer>
