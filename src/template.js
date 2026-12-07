@@ -30,6 +30,7 @@ const ICONS = {
   down:'<path d="M12 5v14M5 12l7 7 7-7"/>',
   arrow:'<path d="M7 17 17 7M8 7h9v9"/>',
   file:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 14h6M9 18h4"/>',
+  wide:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h6M6 14h9"/>',
 };
 const ico = (name) => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
 const YT_ICON = '<svg class="ico ico-yt" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#ff0033"/><path d="M10 8.8v6.4l5.5-3.2z" fill="#fff"/></svg>';
@@ -741,6 +742,7 @@ ${navBar(content, prefix, o.nav)}
     </nav>
     <div class="nav-actions">
 ${content.profile && content.profile.resume ? `      <a class="nav-pdf" href="${attr(prefix + content.profile.resume)}" target="_blank" rel="noopener" title="이력서 · 자기소개서 PDF">${ico("file")}<span>이력서 PDF</span></a>` : ""}
+${content.profile && content.profile.resumeLandscape ? `      <a class="nav-pdf nav-pdf-wide" href="${attr(prefix + content.profile.resumeLandscape)}" target="_blank" rel="noopener" title="가로 이력서 PDF (A4 가로 4쪽)">${ico("wide")}<span>가로 이력서</span></a>` : ""}
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="밝은 화면 / 어두운 화면 전환" title="밝게 / 어둡게">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4.2"></circle>

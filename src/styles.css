@@ -639,3 +639,4 @@ a .ico{margin-left:5px}.btn .ico,.nav-pdf .ico,.side-dock .ico,.overview-yt .ico
 .nav-links a:hover{color:#fff}
 :root[data-theme="dark"] .nav-links a.current,:root[data-theme="dark"] .nav-links a:hover{color:#10131a}
 @media(max-width:760px){.nav-links{gap:0}.nav-links.open{padding:8px 16px}.nav-links a{border-radius:10px;margin:4px 0;border-top:0;padding:12px 16px}}
+.nav-pdf-wide{background:var(--bg);color:var(--text);border:1px solid var(--border)}.nav-pdf-wide:hover{background:var(--bg-alt);border-color:var(--solid)}
