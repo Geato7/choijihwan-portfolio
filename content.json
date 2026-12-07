@@ -2271,24 +2271,42 @@
   "playHistory": {
     "navLabel": "게임 경험",
     "heading": "게임 경험",
-    "role": "온라인 27 · 모바일 7 · 그 외 32 — 총 66개 타이틀",
-    "lead": "66개 타이틀에서 쌓은 경험을 장르별로 정리했습니다. 오래 즐긴 게임과 시간 기록을 살펴보고, 관심 있는 장르의 전체 이력을 찾아보세요.",
+    "role": "온라인 37 · 모바일 7 · 그 외 58 — 총 102개 타이틀",
+    "lead": "102개 타이틀에서 쌓은 경험을 장르별로 정리했습니다. 오래 즐긴 게임과 시간 기록을 살펴보고, 관심 있는 장르의 전체 이력을 찾아보세요.",
     "buttons": [
       {
         "label": "Steam 2025 연말 결산 보기 ↗",
         "href": "https://s.team/y25/kjkhvff?l=koreana",
         "style": "outline",
         "newTab": true
+      },
+      {
+        "label": "2024 결산 ↗",
+        "href": "https://s.team/y24/kjkhvff?l=koreana",
+        "style": "outline",
+        "newTab": true
+      },
+      {
+        "label": "2023 결산 ↗",
+        "href": "https://s.team/y23/kjkhvff?l=koreana",
+        "style": "outline",
+        "newTab": true
+      },
+      {
+        "label": "2022 결산 ↗",
+        "href": "https://s.team/y22/kjkhvff?l=koreana",
+        "style": "outline",
+        "newTab": true
       }
     ],
     "stats": [
       {
-        "num": "66개",
+        "num": "102개",
         "label": "플레이 타이틀"
       },
       {
-        "num": "1,612시간",
-        "label": "누적 플레이 시간 (47개 타이틀)"
+        "num": "2,001시간",
+        "label": "누적 플레이 시간 (83개 타이틀)"
       },
       {
         "num": "6년",
@@ -2496,6 +2514,76 @@
           "배틀로얄",
           "4개월",
           "3만원"
+        ],
+        [
+          "온라인",
+          "Deadlock",
+          "히어로 슈터 MOBA",
+          "7.2시간",
+          "없음"
+        ],
+        [
+          "온라인",
+          "Sea of Thieves",
+          "해적 협동 어드벤처",
+          "9.7시간",
+          "없음"
+        ],
+        [
+          "온라인",
+          "콜 오브 듀티",
+          "FPS",
+          "5시간",
+          "없음"
+        ],
+        [
+          "온라인",
+          "HELLDIVERS",
+          "협동 슈터",
+          "4.5시간",
+          "없음"
+        ],
+        [
+          "온라인",
+          "퍼스트 디센던트",
+          "루트 슈터",
+          "4.4시간",
+          "없음"
+        ],
+        [
+          "온라인",
+          "NARAKA: BLADEPOINT",
+          "배틀로얄 액션",
+          "3.1시간",
+          "없음"
+        ],
+        [
+          "온라인",
+          "Deep Rock Galactic",
+          "협동 FPS",
+          "2.6시간",
+          "없음"
+        ],
+        [
+          "온라인",
+          "Goose Goose Duck",
+          "소셜 추리",
+          "1.6시간",
+          "없음"
+        ],
+        [
+          "온라인",
+          "100% 오렌지 주스",
+          "보드 파티",
+          "1.5시간",
+          "없음"
+        ],
+        [
+          "온라인",
+          "PEAK",
+          "협동 등반",
+          "1.2시간",
+          "없음"
         ],
         [
           "모바일",
@@ -2769,6 +2857,188 @@
           "추리 비주얼 노벨",
           "3개월",
           "5만원"
+        ],
+        [
+          "기타",
+          "Hearts of Iron IV",
+          "대전략",
+          "266.8시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "Football Manager 2023",
+          "스포츠 경영 시뮬레이션",
+          "10.5시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "Anno 1800",
+          "도시 건설 경영",
+          "7.5시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "마피아 데피니티브 에디션",
+          "오픈월드 액션",
+          "5.6시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "프로스트펑크",
+          "생존 도시 건설",
+          "5.3시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "Oxygen Not Included",
+          "콜로니 시뮬레이션",
+          "4.9시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "크로노 아크",
+          "덱빌딩 로그라이크",
+          "4.9시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "Red Dead Redemption 2",
+          "오픈월드 액션",
+          "4.8시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "Forager",
+          "크래프팅 어드벤처",
+          "4.2시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "메트로 엑소더스",
+          "서바이벌 FPS",
+          "3.9시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "Raft",
+          "생존 크래프팅",
+          "2.9시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "SUPERHOT",
+          "퍼즐 FPS",
+          "2.8시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "DJMAX RESPECT V",
+          "리듬",
+          "2.8시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "God of War",
+          "액션 어드벤처",
+          "2.6시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "Darkest Dungeon",
+          "로그라이크 RPG",
+          "2.5시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "Vampire Survivors",
+          "로그라이트 액션",
+          "2.3시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "TEKKEN 7",
+          "대전 격투",
+          "2.2시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "토탈 워: 쇼군 2",
+          "전략 시뮬레이션",
+          "1.8시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "They Are Billions",
+          "RTS 생존",
+          "1.5시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "Frostrain",
+          "덱빌딩 전략",
+          "1.3시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "The Sims 4",
+          "생활 시뮬레이션",
+          "1.3시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "The Witcher 3: Wild Hunt",
+          "오픈월드 RPG",
+          "1.2시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "바둑",
+          "보드",
+          "1.1시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "To the Moon",
+          "스토리 어드벤처",
+          "1시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "NieR:Automata",
+          "액션 RPG",
+          "1시간",
+          "없음"
+        ],
+        [
+          "기타",
+          "Crusader Kings III",
+          "대전략",
+          "1시간",
+          "없음"
         ]
       ]
     },
@@ -2882,7 +3152,43 @@
       "메트로: 라스트 라이트 리덕스": "shooter",
       "팰월드": "survival",
       "림월드": "strategy",
-      "단간론파 시리즈": "casual"
+      "단간론파 시리즈": "casual",
+      "Deadlock": "moba",
+      "Sea of Thieves": "survival",
+      "콜 오브 듀티": "shooter",
+      "HELLDIVERS": "shooter",
+      "퍼스트 디센던트": "shooter",
+      "NARAKA: BLADEPOINT": "shooter",
+      "Deep Rock Galactic": "shooter",
+      "Goose Goose Duck": "casual",
+      "100% 오렌지 주스": "casual",
+      "PEAK": "survival",
+      "Hearts of Iron IV": "strategy",
+      "Football Manager 2023": "strategy",
+      "Anno 1800": "strategy",
+      "마피아 데피니티브 에디션": "action",
+      "프로스트펑크": "strategy",
+      "Oxygen Not Included": "strategy",
+      "크로노 아크": "rpg",
+      "Red Dead Redemption 2": "action",
+      "Forager": "survival",
+      "메트로 엑소더스": "shooter",
+      "Raft": "survival",
+      "SUPERHOT": "shooter",
+      "DJMAX RESPECT V": "casual",
+      "God of War": "action",
+      "Darkest Dungeon": "rpg",
+      "Vampire Survivors": "action",
+      "TEKKEN 7": "action",
+      "토탈 워: 쇼군 2": "strategy",
+      "They Are Billions": "strategy",
+      "Frostrain": "strategy",
+      "The Sims 4": "strategy",
+      "The Witcher 3: Wild Hunt": "rpg",
+      "바둑": "casual",
+      "To the Moon": "casual",
+      "NieR:Automata": "rpg",
+      "Crusader Kings III": "strategy"
     }
   },
   "contact": {
@@ -2931,7 +3237,7 @@
       },
       {
         "title": "전략과 성장",
-        "record": "문명 VI 51.1시간 · Skul 77.7시간",
+        "record": "Hearts of Iron IV 266.8시간 · Skul 77.7시간",
         "text": "자원을 쓰는 판단과 반복 속 성장이 주는 재미를 경험했습니다."
       },
       {
