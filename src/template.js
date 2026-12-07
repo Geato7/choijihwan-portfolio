@@ -332,7 +332,8 @@ ${body}
 }
 
 // 게임 경험 — 플레이 이력 한 장. 숫자 줄 + 표만 쓴다.
-// 게임 경험: 장르 원형 그래프 + 고른 장르의 게임 썸네일
+// 게임 경험: 화면 가운데 큰 장르 도넛 (인터랙티브 그래픽) + 옆으로 나오는 게임 목록
+const GENRE_DEEP = { strategy: "#7d68c8", shooter: "#4f9fc6", rpg: "#c8618d", survival: "#3fa57c", casual: "#98a43f", action: "#d77b4e", moba: "#647fd0" };
 function playSortKey(t) {
   const h = /^([\d,.]+)시간$/.exec(t); if (h) return Number(h[1].replace(/,/g, ""));
   const y = /(\d+)년/.exec(t), m = /(\d+)개월/.exec(t);
@@ -356,30 +357,44 @@ function playSection(ph, dl) {
   const data = (ph.genreGroups || []).map((g) => {
     const games = rows.filter((r) => mapping[r[1]] === g.id).sort((a, b) => playSortKey(b[3]) - playSortKey(a[3]));
     const hours = games.filter((r) => /시간$/.test(r[3])).reduce((n, r) => n + parseFloat(r[3].replace(/,/g, "")), 0);
-    return { ...g, games, hours };
+    return { ...g, games, hours, deep: GENRE_DEEP[g.id] || "#425b80" };
   }).filter((g) => g.games.length).sort((a, b) => b.games.length - a.games.length);
-  const gap = 0.012; let a = 0;
-  const segs = data.map((g) => {
-    const span = (g.games.length / rows.length) * Math.PI * 2, a0 = a + gap, a1 = a + span - gap; a += span;
-    return `<path class="donut-seg" d="${donutArc(200, 200, 186, 112, a0, a1)}" fill="${attr(g.color)}" data-genre="${attr(g.id)}" tabindex="0" role="button" aria-label="${attr(g.label)} ${g.games.length}개"></path>`;
+  const C = 300, R = 214, r = 132, gap = 0.014; let a = 0;
+  const parts = data.map((g, i) => {
+    const span = (g.games.length / rows.length) * Math.PI * 2, a0 = a + gap, a1 = a + span - gap, mid = a + span / 2; a += span;
+    const sx = Math.sin(mid), cy = -Math.cos(mid);
+    return { g, i, a0, a1, sx, right: sx >= 0, l1: [C + (R + 10) * sx, C + (R + 10) * cy], x2: C + (R + 34) * sx, y: C + (R + 34) * cy };
+  });
+  // 같은 쪽 이름표가 겹치지 않게 위아래로 벌린다
+  for (const side of [true, false]) {
+    const list = parts.filter((p) => p.right === side).sort((p, q) => p.y - q.y);
+    for (let k = 1; k < list.length; k++) if (list[k].y - list[k - 1].y < 44) list[k].y = list[k - 1].y + 44;
+  }
+  const segs = parts.map(({ g, i, a0, a1, right, l1, x2, y }) => {
+    const x3 = x2 + (right ? 18 : -18), tx = x3 + (right ? 8 : -8), anchor = right ? "start" : "end";
+    return `<g class="seg-g" data-genre="${attr(g.id)}" style="--i:${i};--deep:${g.deep}" tabindex="0" role="button" aria-label="${attr(g.label)} ${g.games.length}개, 게임 목록 보기">
+      <path class="donut-seg" d="${donutArc(C, C, R, r, a0, a1)}" fill="${attr(g.color)}"></path>
+      <g class="seg-label"><polyline points="${l1[0].toFixed(1)},${l1[1].toFixed(1)} ${x2.toFixed(1)},${y.toFixed(1)} ${x3.toFixed(1)},${y.toFixed(1)}"></polyline>
+      <text x="${tx.toFixed(1)}" y="${(y - 4).toFixed(1)}" text-anchor="${anchor}" class="seg-name">${esc(g.label)}</text>
+      <text x="${tx.toFixed(1)}" y="${(y + 15).toFixed(1)}" text-anchor="${anchor}" class="seg-num">${g.games.length}개 · ${Math.round(g.hours).toLocaleString()}시간</text></g></g>`;
   }).join("");
-  const legend = data.map((g) => `<button type="button" class="donut-key" data-genre="${attr(g.id)}" aria-pressed="false"><i style="background:${attr(g.color)}"></i><span>${esc(g.label)}</span><b>${g.games.length}</b></button>`).join("");
-  const info = data.map((g) => `<div class="gp-head" data-genre="${attr(g.id)}" hidden><span class="gp-mark" style="background:${attr(g.color)}"></span><div><h2>${esc(g.label)}</h2><p>${esc(g.description || "")}</p></div><div class="gp-nums"><b>${g.games.length}개</b><span>${Math.round(g.hours).toLocaleString()}시간 기록</span></div></div>`).join("");
-  const tiles = data.map((g) => g.games.map((r) => `<article class="gt" data-genre="${attr(g.id)}" data-game="${attr(r[1])}">${gameThumb(r[1], thumbs[r[1]], g.color)}<h3>${esc(r[1])}</h3><p><span>${esc(r[0])}</span><b>${esc(r[3])}</b></p></article>`).join("")).join("");
+  const heads = data.map((g) => `<div class="gp-head" data-genre="${attr(g.id)}" style="--deep:${g.deep};--pastel:${attr(g.color)}" hidden><div><span class="gp-kicker">GENRE</span><h2>${esc(g.label)}</h2><p>${esc(g.description || "")}</p></div><div class="gp-nums"><b>${g.games.length}<small>개</small></b><span>${Math.round(g.hours).toLocaleString()}시간 기록</span></div></div>`).join("");
+  const tiles = data.map((g) => g.games.map((r, i) => `<article class="gt" data-genre="${attr(g.id)}" data-game="${attr(r[1])}" style="--k:${Math.min(i, 12)};--deep:${g.deep}">${gameThumb(r[1], thumbs[r[1]], g.color)}<h3>${esc(r[1])}</h3><p><span>${esc(r[0])}</span><b>${esc(r[3])}</b></p></article>`).join("")).join("");
   const genreJson = JSON.stringify(Object.fromEntries(data.map((g) => [g.id, { label: g.label, n: g.games.length }]))).replace(/</g, "\\u003c");
   return `<section class="play-library play-explore-page" id="play"><div class="wrap">
   <div class="play-top"><div><div class="eyebrow">PLAYER'S LIBRARY</div><h1>${esc(ph.heading || "게임 경험")}</h1></div>
   <div class="play-chips">${[[rows.length + "개", "플레이한 게임"], [data.length + "개", "장르"], [Math.round(total).toLocaleString() + "시간", "누적 기록"], ["6년", "최장 · 리그오브레전드"]].map(([n, l]) => `<div><strong>${esc(n)}</strong><span>${esc(l)}</span></div>`).join("")}</div></div>
-  <div class="play-explorer">
-    <div class="donut-box"><div class="donut"><svg viewBox="0 0 400 400" aria-label="장르별 플레이한 게임 수">${segs}</svg><div class="donut-center" aria-live="polite"><strong id="donutNum">${rows.length}</strong><span id="donutLabel">플레이한 게임</span></div></div>
-      <div class="donut-legend">${legend}</div><p class="donut-hint">조각에 올리면 장르별 게임 수가, 누르면 그 장르의 게임 목록이 나옵니다.</p></div>
-    <div class="genre-panel">${info}<div class="gt-grid">${tiles}</div></div>
+  <div class="play-stage" id="playStage">
+    <div class="donut-wrap"><svg class="donut-svg" viewBox="-150 -10 900 620" aria-label="장르별 플레이한 게임 수">${segs}</svg>
+      <div class="donut-center" aria-live="polite"><strong id="donutNum">${rows.length}</strong><span id="donutLabel">플레이한 게임</span></div></div>
+    <p class="donut-hint" id="donutHint"><span class="hint-dot"></span>조각에 마우스를 올리면 그 장르의 게임이 옆에 펼쳐집니다</p>
+    <aside class="genre-panel" aria-label="장르별 게임 목록"><button type="button" class="gp-close" id="gpClose" aria-label="목록 닫기">&times;</button>${heads}<div class="gt-grid">${tiles}</div></aside>
   </div>
   <p class="play-data-note">복합 장르는 대표 특성 하나로만 분류했습니다. 년·개월로 기록한 게임은 시간 합계에 넣지 않았습니다. 썸네일은 Steam·App Store·Wikipedia의 공식 이미지를 링크했습니다.</p>
   <script type="application/json" id="genreData">${genreJson}</script>
   </div></section>`;
 }
-function playScript(){return `<script>(function(){const root=document.querySelector('.play-explorer');if(!root)return;const G=JSON.parse(document.getElementById('genreData').textContent);const segs=[...root.querySelectorAll('.donut-seg')],keys=[...root.querySelectorAll('.donut-key')],heads=[...root.querySelectorAll('.gp-head')],tiles=[...root.querySelectorAll('.gt')],num=document.getElementById('donutNum'),lab=document.getElementById('donutLabel'),grid=root.querySelector('.gt-grid');let cur=segs[0].dataset.genre;function center(id){if(id){num.textContent=G[id].n;lab.textContent=G[id].label;}else{num.textContent=tiles.length;lab.textContent='플레이한 게임';}}function hover(id){root.classList.toggle('is-hovering',!!id);segs.forEach(s=>s.classList.toggle('is-hot',s.dataset.genre===id));center(id||cur);}function pick(id,game){cur=id;segs.forEach(s=>{s.classList.toggle('is-on',s.dataset.genre===id);s.setAttribute('aria-pressed',String(s.dataset.genre===id));});keys.forEach(k=>{const on=k.dataset.genre===id;k.classList.toggle('is-on',on);k.setAttribute('aria-pressed',String(on));});heads.forEach(h=>h.hidden=h.dataset.genre!==id);tiles.forEach(t=>{t.hidden=t.dataset.genre!==id;t.classList.toggle('is-hit',!!game&&t.dataset.game===game);});grid.scrollTop=0;center(id);const hit=game&&tiles.find(t=>t.dataset.game===game);if(hit)setTimeout(()=>hit.scrollIntoView({block:'nearest'}),50);}segs.concat(keys).forEach(el=>{el.addEventListener('mouseenter',()=>hover(el.dataset.genre));el.addEventListener('mouseleave',()=>hover(''));el.addEventListener('focus',()=>hover(el.dataset.genre));el.addEventListener('blur',()=>hover(''));el.addEventListener('click',()=>pick(el.dataset.genre));});segs.forEach(s=>s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(s.dataset.genre);}}));root.querySelectorAll('.gt img').forEach(img=>img.addEventListener('error',()=>{const box=img.closest('.gt-thumb');box.className='gt-thumb gt-none';box.innerHTML='<span>'+img.closest('.gt').dataset.game+'</span>';}));const q=new URLSearchParams(location.search),game=q.get('game'),g=q.get('genre');const fromGame=game&&tiles.find(t=>t.dataset.game===game);pick(fromGame?fromGame.dataset.genre:(g&&G[g]?g:cur),game);})();</script>`;}
+function playScript(){return `<script>(function(){const stage=document.getElementById('playStage');if(!stage)return;const G=JSON.parse(document.getElementById('genreData').textContent);const groups=[...stage.querySelectorAll('.seg-g')],heads=[...stage.querySelectorAll('.gp-head')],tiles=[...stage.querySelectorAll('.gt')],num=document.getElementById('donutNum'),lab=document.getElementById('donutLabel'),grid=stage.querySelector('.gt-grid'),center=stage.querySelector('.donut-center');let cur='',t=0;function setCenter(id){const n=id?G[id].n:tiles.length,l=id?G[id].label:'플레이한 게임';if(num.textContent==String(n)&&lab.textContent==l)return;num.textContent=n;lab.textContent=l;center.classList.remove('pop');void center.offsetWidth;center.classList.add('pop');}function hot(id){stage.classList.toggle('is-hovering',!!id);groups.forEach(g=>g.classList.toggle('is-hot',g.dataset.genre===id));setCenter(id||cur);}function open(id,game){if(!G[id])return;const same=cur===id;cur=id;stage.classList.add('is-open');groups.forEach(g=>g.classList.toggle('is-on',g.dataset.genre===id));if(!same){heads.forEach(h=>h.hidden=h.dataset.genre!==id);tiles.forEach(x=>{x.hidden=x.dataset.genre!==id;});grid.scrollTop=0;grid.classList.remove('anim');void grid.offsetWidth;grid.classList.add('anim');}tiles.forEach(x=>x.classList.toggle('is-hit',!!game&&x.dataset.game===game));setCenter(id);const hit=game&&tiles.find(x=>x.dataset.game===game);if(hit)setTimeout(()=>hit.scrollIntoView({block:'nearest'}),450);}function close(){cur='';stage.classList.remove('is-open');groups.forEach(g=>g.classList.remove('is-on'));setCenter('');}groups.forEach(g=>{const id=g.dataset.genre;g.addEventListener('mouseenter',()=>{hot(id);clearTimeout(t);t=setTimeout(()=>open(id),110);});g.addEventListener('mouseleave',()=>{clearTimeout(t);hot('');});g.addEventListener('focus',()=>hot(id));g.addEventListener('blur',()=>hot(''));g.addEventListener('click',()=>open(id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(id);}});});document.getElementById('gpClose').addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});stage.querySelectorAll('.gt img').forEach(img=>img.addEventListener('error',()=>{const box=img.closest('.gt-thumb');box.className='gt-thumb gt-none';box.innerHTML='<span>'+img.closest('.gt').dataset.game+'</span>';}));const q=new URLSearchParams(location.search),game=q.get('game'),g=q.get('genre'),fromGame=game&&tiles.find(x=>x.dataset.game===game);if(fromGame)open(fromGame.dataset.genre,game);else if(g&&G[g])open(g);else if(matchMedia('(max-width:900px)').matches)open(groups[0].dataset.genre);})();</script>`;}
 
 // unlisted 를 켠 프로젝트는 카드 목록·앞뒤 이동·사이트맵에서 빠진다.
 // 페이지는 그대로 만들어지므로 주소를 아는 사람은 볼 수 있다 (기획 노트에서 링크한다).
