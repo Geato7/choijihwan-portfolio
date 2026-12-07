@@ -744,7 +744,7 @@ ${navBar(content, prefix, o.nav)}
     </nav>
     <div class="nav-actions">
 ${content.profile && content.profile.resume ? `      <a class="nav-pdf" href="${attr(prefix + content.profile.resume)}" target="_blank" rel="noopener" title="이력서 · 자기소개서 PDF">${ico("file")}<span>이력서 PDF</span></a>` : ""}
-${content.profile && content.profile.resumeLandscape ? `      <a class="nav-pdf nav-pdf-wide" href="${attr(prefix + content.profile.resumeLandscape)}" target="_blank" rel="noopener" title="가로 이력서 PDF (A4 가로 4쪽)">${ico("wide")}<span>가로 이력서</span></a>` : ""}
+${content.profile && content.profile.resumeLandscape ? `      <a class="nav-pdf nav-pdf-wide" href="${attr(prefix + content.profile.resumeLandscape)}" target="_blank" rel="noopener" title="가로 이력서 · 자기소개서 PDF (A4 가로 7쪽)">${ico("wide")}<span>가로 이력서</span></a>` : ""}
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="밝은 화면 / 어두운 화면 전환" title="밝게 / 어둡게">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4.2"></circle>
