@@ -717,3 +717,4 @@ a .ico{margin-left:5px}.btn .ico,.nav-pdf .ico,.side-dock .ico,.overview-yt .ico
 @media(max-width:1300px){.play-stage{--pw:min(460px,42%)}.play-stage.is-open .donut-wrap{transform:translateX(-26%) scale(.68)}}
 @media(max-width:900px){.play-explore-page .wrap{padding:0 20px}.play-stage.is-open .donut-wrap{transform:none}.genre-panel{width:100%}}
 @media(min-width:1641px){.play-explore-page .wrap{padding-right:104px}.donut-wrap{width:min(1000px,100%)}.play-stage.is-open .donut-wrap{transform:translateX(calc(var(--pw) / -2 - 10px)) scale(.9)}}
+.gp-head{flex-wrap:wrap}.gp-head p.gp-insight{flex-basis:100%;margin-top:2px;font-size:13px;line-height:1.65;color:var(--text);font-weight:500;max-width:62ch}

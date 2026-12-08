@@ -775,6 +775,7 @@ a .ico{margin-left:5px}.btn .ico,.nav-pdf .ico,.side-dock .ico,.overview-yt .ico
 @media(max-width:1300px){.play-stage{--pw:min(460px,42%)}.play-stage.is-open .donut-wrap{transform:translateX(-26%) scale(.68)}}
 @media(max-width:900px){.play-explore-page .wrap{padding:0 20px}.play-stage.is-open .donut-wrap{transform:none}.genre-panel{width:100%}}
 @media(min-width:1641px){.play-explore-page .wrap{padding-right:104px}.donut-wrap{width:min(1000px,100%)}.play-stage.is-open .donut-wrap{transform:translateX(calc(var(--pw) / -2 - 10px)) scale(.9)}}
+.gp-head{flex-wrap:wrap}.gp-head p.gp-insight{flex-basis:100%;margin-top:2px;font-size:13px;line-height:1.65;color:var(--text);font-weight:500;max-width:62ch}
 
 </style>
 </head>
@@ -791,7 +792,7 @@ a .ico{margin-left:5px}.btn .ico,.nav-pdf .ico,.side-dock .ico,.overview-yt .ico
       <a class="nav-contact" href="../contact.html">연락처</a>
     </nav>
     <div class="nav-actions">
-      <a class="nav-pdf" href="../files/최지환_가로이력서.pdf?v=20261207f" target="_blank" rel="noopener" title="이력서 · 자기소개서 PDF (A4 가로 7쪽)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 14h6M9 18h4"/></svg><span>이력서 PDF</span></a>
+      <a class="nav-pdf" href="../files/최지환_가로이력서.pdf?v=20261208a" target="_blank" rel="noopener" title="이력서와 자기소개서 PDF (A4 가로 7쪽)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 14h6M9 18h4"/></svg><span>이력서 PDF</span></a>
 
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="밝은 화면 / 어두운 화면 전환" title="밝게 / 어둡게">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -847,6 +848,7 @@ a .ico{margin-left:5px}.btn .ico,.nav-pdf .ico,.side-dock .ico,.overview-yt .ico
           <li><b>넓힌 맵의 밀도를 규칙으로 채우기</b> — 걸어가는 동안 20~30초마다 무언가를 만나도록 기준을 정했습니다. 면적 비례(56곳) 대신 필드 캠프 38곳을 구역별 4/8/12/14로 나누고, 구역마다 세력과 지형 분위기를 다르게 했습니다.</li>
           <li><b>무작위 맵이 공정한지 시드로 검증</b> — 경로 길이 공정성, 도달 가능성, 통로 폭을 생성 뒤 검사합니다. 시드 1~100에서 결정성 실패와 규칙 위반 0건을 확인했습니다.</li>
           <li><b>웨이브와 거점을 아군 성장에서 거꾸로 계산</b> — W001은 아군이 얼마나 강해질지를 먼저 정한 뒤 12일 적 규모를 계산했고, L002는 거점 안쪽 공간을 정했습니다. 토벌 기지는 10월 19일 결정으로 폐지되어, 해당 설계는 기록으로 남아 있습니다.</li>
+          <li><b>할 일 없는 ATM이던 국왕을 경영자로</b> — 플레이테스트에서 가장 많이 나온 말은 &quot;국왕은 할 일 없는 ATM&quot;이었습니다. 팀장으로서 팩토리오식 생산 체인과 They Are Billions식 노동력 관리를 붙이자는 방향을 냈고, 세부 기획은 팀원이, 구현 지시와 세부 결정 30건과 구현은 제가 맡았습니다. 돈, 노동력, 건자재 세 줄의 체인과 생산 건물 11종이 생겼습니다. 이번에는 국왕이 어렵다는 평가가 나와, 여러 RTS처럼 장을 넘길 때마다 기능이 열리는 캠페인 모드의 구조를 정하고 1~6장을 구현했습니다. 캠페인 스토리와 장별 세부 기획은 팀원이 맡았습니다.</li>
           <li><b>3인 협동을 혼자 측정할 수 있는 봇</b> — 사람과 같은 입력으로 세 역할을 플레이하는 개발 봇과 배치 실행 도구를 만들었습니다. 봇 결과는 막힌 경로를 찾는 데 쓰고, 난이도 판단의 근거로는 쓰지 않았습니다.</li>
           <li><b>다섯 명과 AI가 함께 일하는 규칙</b> — 파일별 담당을 사람별 작업 공간 소유로 바꾸고, 공용 브랜치에는 PR로만 들어가게 했습니다. 승인 기획과 명세를 대조해 충돌 38건을 정리했고, 답이 없는 항목은 억지로 채우지 않고 팀에 물었습니다.</li>
           <li><b>AI와 역할을 나누는 방식</b> — AI에게는 문서 초안, 구현, 측정 실행을 맡기고 맵의 방향과 범위는 제가 정했습니다. 추천값은 ASSUMPTION으로 표시하고, 실행하지 않은 검증은 통과로 적지 않았습니다.</li>
