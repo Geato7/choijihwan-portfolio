@@ -3314,8 +3314,8 @@
     },
     "gameThumbs": {
       "리그오브레전드": {
-        "kind": "logo",
-        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/League_of_Legends_2019_vector.svg/500px-League_of_Legends_2019_vector.svg.png"
+        "kind": "header",
+        "src": "assets/games/league-of-legends.webp"
       },
       "오버워치": {
         "kind": "header",
@@ -3744,6 +3744,26 @@
       "Crusader Kings III": {
         "kind": "header",
         "src": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1158310/header.jpg"
+      },
+      "워크래프트": {
+        "kind": "header",
+        "src": "assets/games/warcraft3.webp"
+      },
+      "스타크래프트": {
+        "kind": "header",
+        "src": "assets/games/starcraft.webp"
+      },
+      "던라이트: 랜덤 디펜스": {
+        "kind": "header",
+        "src": "assets/games/dunlight.webp"
+      },
+      "Digimon Masters Online": {
+        "kind": "header",
+        "src": "assets/games/digimon-masters.webp"
+      },
+      "바둑": {
+        "kind": "header",
+        "src": "assets/games/just-go.webp"
       }
     }
   },
