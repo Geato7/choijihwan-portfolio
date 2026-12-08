@@ -262,6 +262,7 @@ function devlogEntry(e, prefix, id) {
     <span class="note-project">${esc([e.project, e.category].filter(has).join(" | "))}</span><h3 class="devlog-title">${esc(e.title)}</h3><p class="note-excerpt">${esc(excerpt)}</p>
     ${has(e.retro) ? `<details class="note-details"><summary>기획 과정 읽기 <span>＋</span></summary><p class="devlog-retro">${esc(e.retro)}</p></details>` : ""}
     ${has(e.fileHref) ? `<a class="devlog-file" href="${attr(resolve(e.fileHref, prefix))}" target="_blank" rel="noopener">${esc(e.fileLabel || "자료 보기")} ↗</a>` : ""}
+    ${(e.moreFiles || []).filter((f) => has(f.href)).map((f) => `<a class="devlog-file" href="${attr(resolve(f.href, prefix))}" target="_blank" rel="noopener">${esc(f.label || "자료 보기")} ↗</a>`).join("")}
   </article>`.replace(/^[ \t]+$/gm, "");
 }
 
