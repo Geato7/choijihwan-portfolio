@@ -1,6 +1,6 @@
 // 미니게임 「너구리」 — 1982년 오락실 게임에서 영감을 받아 직접 만든 것.
 //
-// 원작(Sigma Enterprises, Ponpoko)의 ROM·스프라이트·코드는 저작권이 있어 쓰지 않았다.
+// 원작(Sigma Enterprises, Ponpoko)의 ROM, 스프라이트, 코드는 저작권이 있어 쓰지 않았다.
 // 사다리를 타고 층을 오르내리며 과일을 다 먹으면 판이 넘어가고 뱀에 닿으면 죽는다는
 // '규칙'만 같고, 그림과 코드는 전부 이 파일에서 새로 만든다. 외부 라이브러리 없음.
 //
@@ -80,7 +80,7 @@ export function gameMarkup(site) {
   <div class="game-box">
     <div class="game-top">
       <b>너구리</b>
-      <span class="sub">오락실 오마주 · 직접 구현</span>
+      <span class="sub">오락실 오마주, 직접 구현</span>
       <button type="button" id="gameSound" aria-label="소리 켜기 / 끄기">소리 ON</button>
       <button type="button" id="gameClose" aria-label="닫기">닫기 ✕</button>
     </div>

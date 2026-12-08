@@ -182,7 +182,7 @@
   .btn-primary:hover{background:var(--solid-hover);}
   .btn-outline{border-color:var(--border); color:var(--text);}
   .btn-outline:hover{border-color:var(--text-dim);}
-  /* 복사 버튼 — button 요소라 배경·글꼴을 직접 되돌려 준다 */
+  /* 복사 버튼 — button 요소라 배경과 글꼴을 직접 되돌려 준다 */
   .btn-copy{background:none; font-family:inherit; line-height:inherit; cursor:pointer;}
   .btn-copy.is-done{border-color:var(--text); color:var(--text);}
 
@@ -496,7 +496,7 @@
     a.pcard:active, a.pager-link:active{border-color:var(--text-faint);}
   }
 
-  /* 노치·둥근 모서리 기기에서 좌우 내용이 가려지지 않도록 여백을 더한다. */
+  /* 노치와 둥근 모서리 기기에서 좌우 내용이 가려지지 않도록 여백을 더한다. */
   .wrap, .nav-inner{
     padding-left:max(28px, env(safe-area-inset-left));
     padding-right:max(28px, env(safe-area-inset-right));
@@ -512,7 +512,7 @@
       padding-right:max(20px, env(safe-area-inset-right));
     }
 
-    /* 누를 곳은 최소 44px — 애플·구글 권장치. 보이는 크기는 그대로 두고
+    /* 누를 곳은 최소 44px — 애플과 구글 권장치. 보이는 크기는 그대로 두고
        가짜 요소로 판정 범위만 넓힌다(레이아웃이 안 밀린다). */
     .nav-toggle, .theme-toggle, .logo, .pager-index, .devlog-jump,
     .foot-bottom a, .devlog-file{position:relative;}
@@ -579,7 +579,7 @@
 .pcard{background:var(--card);border-radius:12px;transition:transform .2s,border-color .2s}.pcard:hover{transform:translateY(-4px);border-color:var(--accent-line)}
 .notes-studio{padding-top:130px!important}.notes-heading{display:flex;justify-content:space-between;gap:35px;align-items:center;margin-bottom:35px}.notes-heading h1{font-size:46px;letter-spacing:-.04em;line-height:1.25}.notes-heading .section-lead{font-size:15px;max-width:640px}.notes-count{background:var(--peach);padding:22px 28px;border-radius:70px 70px 12px 12px;text-align:center;flex-shrink:0}.notes-count strong{display:block;font-size:42px;font-family:Georgia,serif;line-height:1.2}.notes-count span{font-size:11px}
 .notes-controls{padding:24px;border:1px solid var(--border);background:var(--card);border-radius:12px}.filter-caption{font-size:12px;font-weight:600}.notes-controls .devlog-filter{margin:15px 0 24px}.dl-chip{background:var(--bg);border-color:var(--border);color:var(--text-dim);font-family:inherit;min-height:40px}.dl-chip.is-on{background:var(--solid);color:var(--solid-text);border-color:var(--solid)}.notes-search-row{display:flex;gap:18px;align-items:end}.notes-search-row label{display:flex;flex-direction:column;gap:8px;font-size:11px;color:var(--text-faint)}.notes-search-row select,.notes-search-row input{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:6px;padding:11px 12px;font:inherit;font-size:13px;min-height:43px}.note-search{flex:1}.notes-search-row button{font:inherit;font-size:12px;border:0;background:none;color:var(--text-dim);cursor:pointer;min-height:43px}.note-result{font-size:12px;color:var(--text-faint);margin:24px 0 15px}
-.note-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border:0;align-items:start}.note-grid .note-card{display:block;padding:25px;background:var(--card);border:1px solid var(--border);border-radius:10px;scroll-margin-top:100px;min-width:0;transition:border-color .2s}.note-card:hover{border-color:var(--accent-line)}.note-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}.note-genre{font-size:10px;padding:4px 9px;background:var(--sage);border-radius:4px}.note-card[data-genre="전략 · 시뮬레이션"] .note-genre{background:var(--gold)}.note-card[data-genre="스토리 · 퍼즐"] .note-genre,.note-card[data-genre="액션 · RPG"] .note-genre{background:var(--peach)}.note-card[data-genre="공통 기획 · 제작"] .note-genre{background:var(--blue)}.note-card time{font-size:10px;color:var(--text-faint)}.note-project{display:block;font-size:11px;color:var(--text-faint);margin-bottom:8px}.note-grid .devlog-title{font-size:20px;font-weight:600;line-height:1.55;margin-bottom:12px}.note-excerpt{font-size:13px;color:var(--text-dim);line-height:1.85;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.note-details{margin-top:18px;border-top:1px solid var(--border)}.note-details summary{cursor:pointer;list-style:none;padding:13px 0;font-size:12px;font-weight:600;display:flex;justify-content:space-between}.note-details summary::-webkit-details-marker{display:none}.note-details[open] summary span{transform:rotate(45deg)}.note-details .devlog-retro{font-size:13px;white-space:pre-line;line-height:1.9;margin:8px 0 18px}.note-grid .devlog-file{display:inline-block;margin-top:12px;font-size:12px;color:var(--accent-line)}
+.note-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border:0;align-items:start}.note-grid .note-card{display:block;padding:25px;background:var(--card);border:1px solid var(--border);border-radius:10px;scroll-margin-top:100px;min-width:0;transition:border-color .2s}.note-card:hover{border-color:var(--accent-line)}.note-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}.note-genre{font-size:10px;padding:4px 9px;background:var(--sage);border-radius:4px}.note-card[data-genre="전략 / 시뮬레이션"] .note-genre{background:var(--gold)}.note-card[data-genre="스토리 / 퍼즐"] .note-genre,.note-card[data-genre="액션 / RPG"] .note-genre{background:var(--peach)}.note-card[data-genre="공통 기획 / 제작"] .note-genre{background:var(--blue)}.note-card time{font-size:10px;color:var(--text-faint)}.note-project{display:block;font-size:11px;color:var(--text-faint);margin-bottom:8px}.note-grid .devlog-title{font-size:20px;font-weight:600;line-height:1.55;margin-bottom:12px}.note-excerpt{font-size:13px;color:var(--text-dim);line-height:1.85;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.note-details{margin-top:18px;border-top:1px solid var(--border)}.note-details summary{cursor:pointer;list-style:none;padding:13px 0;font-size:12px;font-weight:600;display:flex;justify-content:space-between}.note-details summary::-webkit-details-marker{display:none}.note-details[open] summary span{transform:rotate(45deg)}.note-details .devlog-retro{font-size:13px;white-space:pre-line;line-height:1.9;margin:8px 0 18px}.note-grid .devlog-file{display:inline-block;margin-top:12px;font-size:12px;color:var(--accent-line)}
 @media(max-width:900px){.profile-grid{gap:28px}.profile-side{grid-template-columns:100px 1fr;gap:15px}.portrait-frame img{width:100px;height:130px}.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.platform-donut{width:125px;height:125px}.platform-chart{gap:0 12px}.experience-visuals figure{padding:20px}}
 @media(max-width:760px){.profile-hero{padding-top:110px}.profile-grid{grid-template-columns:1fr}.profile-hero h1{margin-top:18px}.profile-side{grid-template-columns:130px 1fr;margin-top:5px;padding:22px;background:var(--peach);border-radius:12px}.portrait-frame img{width:125px;height:162px}.residence-card{padding:0}.profile-stats{padding:8px 12px}.profile-stats strong{font-size:28px}.profile-stats span{font-size:11px}.experience-visuals{grid-template-columns:1fr}.platform-chart{grid-template-columns:150px 1fr}.platform-donut{width:145px;height:145px}.skills-section,.profile-play,.profile-about{padding:50px 0}.skill-grid{gap:12px}.skill-group{padding:18px 14px}.skill-group h3{font-size:13px}.skills-caption{margin-top:5px}.tool-tags span{font-size:10px}.notes-studio{padding-top:110px!important}.notes-heading h1{font-size:34px}.notes-count{padding:17px}.notes-count strong{font-size:30px}.notes-heading{gap:16px;align-items:start}.notes-heading .section-lead{font-size:13px}.notes-controls{padding:18px}.notes-search-row{flex-wrap:wrap;gap:12px}.notes-search-row label{width:100%}.note-search{flex-basis:100%}.note-grid{grid-template-columns:1fr}.note-grid .note-card{padding:22px}.note-grid .devlog-title{font-size:19px}.life-chapters article{padding-left:20px}.notes-heading .eyebrow{font-size:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pcard{transition:none}.pcard:hover{transform:none}}
@@ -879,7 +879,7 @@ a .ico{margin-left:5px}.btn .ico,.nav-pdf .ico,.side-dock .ico,.overview-yt .ico
 
 
 <script>
-/* 방문 통계 — 개인정보(IP·이름·이메일)는 저장하지 않습니다.
+/* 방문 통계 — 개인정보(IP, 이름, 이메일)는 저장하지 않습니다.
    끄려면 content.json 의 site.analytics 를 비우면 됩니다. */
 (function () {
   if (window.__pfStart) return;                    // 두 번 실려도 한 번만
@@ -959,16 +959,16 @@ a .ico{margin-left:5px}.btn .ico,.nav-pdf .ico,.side-dock .ico,.overview-yt .ico
     } catch (e) {}
     if (refHost === location.hostname) refHost = "";          // 사이트 안에서의 이동
 
-    var refType = !refHost ? (browser.indexOf("인앱") > -1 ? "메신저·SNS 링크" : "직접 방문")
+    var refType = !refHost ? (browser.indexOf("인앱") > -1 ? "메신저, SNS 링크" : "직접 방문")
       : /(^|\.)google\./.test(refHost) ? "구글 검색"
       : /naver\./.test(refHost) ? "네이버"
-      : /daum\.|kakao|kko\./.test(refHost) ? "다음·카카오"
+      : /daum\.|kakao|kko\./.test(refHost) ? "다음과 카카오"
       : /bing\.|duckduckgo|yandex|yahoo/.test(refHost) ? "기타 검색엔진"
       : /linkedin/.test(refHost) ? "링크드인"
       : /facebook|instagram|threads|t\.co$|twitter|x\.com|discord|reddit/.test(refHost) ? "SNS"
       : /jobkorea|saramin|wanted|jumpit|programmers|rocketpunch|catch\.|incruit|albamon/.test(refHost) ? "채용 사이트"
       : /github/.test(refHost) ? "GitHub"
-      : /mail\.|outlook|gmail|notion/.test(refHost) ? "메일·문서 링크"
+      : /mail\.|outlook|gmail|notion/.test(refHost) ? "메일과 문서 링크"
       : "기타 사이트";
 
     var tz = "";

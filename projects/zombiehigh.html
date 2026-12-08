@@ -182,7 +182,7 @@
   .btn-primary:hover{background:var(--solid-hover);}
   .btn-outline{border-color:var(--border); color:var(--text);}
   .btn-outline:hover{border-color:var(--text-dim);}
-  /* 복사 버튼 — button 요소라 배경·글꼴을 직접 되돌려 준다 */
+  /* 복사 버튼 — button 요소라 배경과 글꼴을 직접 되돌려 준다 */
   .btn-copy{background:none; font-family:inherit; line-height:inherit; cursor:pointer;}
   .btn-copy.is-done{border-color:var(--text); color:var(--text);}
 
@@ -496,7 +496,7 @@
     a.pcard:active, a.pager-link:active{border-color:var(--text-faint);}
   }
 
-  /* 노치·둥근 모서리 기기에서 좌우 내용이 가려지지 않도록 여백을 더한다. */
+  /* 노치와 둥근 모서리 기기에서 좌우 내용이 가려지지 않도록 여백을 더한다. */
   .wrap, .nav-inner{
     padding-left:max(28px, env(safe-area-inset-left));
     padding-right:max(28px, env(safe-area-inset-right));
@@ -512,7 +512,7 @@
       padding-right:max(20px, env(safe-area-inset-right));
     }
 
-    /* 누를 곳은 최소 44px — 애플·구글 권장치. 보이는 크기는 그대로 두고
+    /* 누를 곳은 최소 44px — 애플과 구글 권장치. 보이는 크기는 그대로 두고
        가짜 요소로 판정 범위만 넓힌다(레이아웃이 안 밀린다). */
     .nav-toggle, .theme-toggle, .logo, .pager-index, .devlog-jump,
     .foot-bottom a, .devlog-file{position:relative;}
@@ -579,7 +579,7 @@
 .pcard{background:var(--card);border-radius:12px;transition:transform .2s,border-color .2s}.pcard:hover{transform:translateY(-4px);border-color:var(--accent-line)}
 .notes-studio{padding-top:130px!important}.notes-heading{display:flex;justify-content:space-between;gap:35px;align-items:center;margin-bottom:35px}.notes-heading h1{font-size:46px;letter-spacing:-.04em;line-height:1.25}.notes-heading .section-lead{font-size:15px;max-width:640px}.notes-count{background:var(--peach);padding:22px 28px;border-radius:70px 70px 12px 12px;text-align:center;flex-shrink:0}.notes-count strong{display:block;font-size:42px;font-family:Georgia,serif;line-height:1.2}.notes-count span{font-size:11px}
 .notes-controls{padding:24px;border:1px solid var(--border);background:var(--card);border-radius:12px}.filter-caption{font-size:12px;font-weight:600}.notes-controls .devlog-filter{margin:15px 0 24px}.dl-chip{background:var(--bg);border-color:var(--border);color:var(--text-dim);font-family:inherit;min-height:40px}.dl-chip.is-on{background:var(--solid);color:var(--solid-text);border-color:var(--solid)}.notes-search-row{display:flex;gap:18px;align-items:end}.notes-search-row label{display:flex;flex-direction:column;gap:8px;font-size:11px;color:var(--text-faint)}.notes-search-row select,.notes-search-row input{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:6px;padding:11px 12px;font:inherit;font-size:13px;min-height:43px}.note-search{flex:1}.notes-search-row button{font:inherit;font-size:12px;border:0;background:none;color:var(--text-dim);cursor:pointer;min-height:43px}.note-result{font-size:12px;color:var(--text-faint);margin:24px 0 15px}
-.note-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border:0;align-items:start}.note-grid .note-card{display:block;padding:25px;background:var(--card);border:1px solid var(--border);border-radius:10px;scroll-margin-top:100px;min-width:0;transition:border-color .2s}.note-card:hover{border-color:var(--accent-line)}.note-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}.note-genre{font-size:10px;padding:4px 9px;background:var(--sage);border-radius:4px}.note-card[data-genre="전략 · 시뮬레이션"] .note-genre{background:var(--gold)}.note-card[data-genre="스토리 · 퍼즐"] .note-genre,.note-card[data-genre="액션 · RPG"] .note-genre{background:var(--peach)}.note-card[data-genre="공통 기획 · 제작"] .note-genre{background:var(--blue)}.note-card time{font-size:10px;color:var(--text-faint)}.note-project{display:block;font-size:11px;color:var(--text-faint);margin-bottom:8px}.note-grid .devlog-title{font-size:20px;font-weight:600;line-height:1.55;margin-bottom:12px}.note-excerpt{font-size:13px;color:var(--text-dim);line-height:1.85;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.note-details{margin-top:18px;border-top:1px solid var(--border)}.note-details summary{cursor:pointer;list-style:none;padding:13px 0;font-size:12px;font-weight:600;display:flex;justify-content:space-between}.note-details summary::-webkit-details-marker{display:none}.note-details[open] summary span{transform:rotate(45deg)}.note-details .devlog-retro{font-size:13px;white-space:pre-line;line-height:1.9;margin:8px 0 18px}.note-grid .devlog-file{display:inline-block;margin-top:12px;font-size:12px;color:var(--accent-line)}
+.note-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border:0;align-items:start}.note-grid .note-card{display:block;padding:25px;background:var(--card);border:1px solid var(--border);border-radius:10px;scroll-margin-top:100px;min-width:0;transition:border-color .2s}.note-card:hover{border-color:var(--accent-line)}.note-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}.note-genre{font-size:10px;padding:4px 9px;background:var(--sage);border-radius:4px}.note-card[data-genre="전략 / 시뮬레이션"] .note-genre{background:var(--gold)}.note-card[data-genre="스토리 / 퍼즐"] .note-genre,.note-card[data-genre="액션 / RPG"] .note-genre{background:var(--peach)}.note-card[data-genre="공통 기획 / 제작"] .note-genre{background:var(--blue)}.note-card time{font-size:10px;color:var(--text-faint)}.note-project{display:block;font-size:11px;color:var(--text-faint);margin-bottom:8px}.note-grid .devlog-title{font-size:20px;font-weight:600;line-height:1.55;margin-bottom:12px}.note-excerpt{font-size:13px;color:var(--text-dim);line-height:1.85;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.note-details{margin-top:18px;border-top:1px solid var(--border)}.note-details summary{cursor:pointer;list-style:none;padding:13px 0;font-size:12px;font-weight:600;display:flex;justify-content:space-between}.note-details summary::-webkit-details-marker{display:none}.note-details[open] summary span{transform:rotate(45deg)}.note-details .devlog-retro{font-size:13px;white-space:pre-line;line-height:1.9;margin:8px 0 18px}.note-grid .devlog-file{display:inline-block;margin-top:12px;font-size:12px;color:var(--accent-line)}
 @media(max-width:900px){.profile-grid{gap:28px}.profile-side{grid-template-columns:100px 1fr;gap:15px}.portrait-frame img{width:100px;height:130px}.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.platform-donut{width:125px;height:125px}.platform-chart{gap:0 12px}.experience-visuals figure{padding:20px}}
 @media(max-width:760px){.profile-hero{padding-top:110px}.profile-grid{grid-template-columns:1fr}.profile-hero h1{margin-top:18px}.profile-side{grid-template-columns:130px 1fr;margin-top:5px;padding:22px;background:var(--peach);border-radius:12px}.portrait-frame img{width:125px;height:162px}.residence-card{padding:0}.profile-stats{padding:8px 12px}.profile-stats strong{font-size:28px}.profile-stats span{font-size:11px}.experience-visuals{grid-template-columns:1fr}.platform-chart{grid-template-columns:150px 1fr}.platform-donut{width:145px;height:145px}.skills-section,.profile-play,.profile-about{padding:50px 0}.skill-grid{gap:12px}.skill-group{padding:18px 14px}.skill-group h3{font-size:13px}.skills-caption{margin-top:5px}.tool-tags span{font-size:10px}.notes-studio{padding-top:110px!important}.notes-heading h1{font-size:34px}.notes-count{padding:17px}.notes-count strong{font-size:30px}.notes-heading{gap:16px;align-items:start}.notes-heading .section-lead{font-size:13px}.notes-controls{padding:18px}.notes-search-row{flex-wrap:wrap;gap:12px}.notes-search-row label{width:100%}.note-search{flex-basis:100%}.note-grid{grid-template-columns:1fr}.note-grid .note-card{padding:22px}.note-grid .devlog-title{font-size:19px}.life-chapters article{padding-left:20px}.notes-heading .eyebrow{font-size:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pcard{transition:none}.pcard:hover{transform:none}}
@@ -825,9 +825,9 @@ a .ico{margin-left:5px}.btn .ico,.nav-pdf .ico,.side-dock .ico,.overview-yt .ico
   <section class="project reveal" id="zombiehigh">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-num">02 — GAME ANALYSIS · <span class="section-date">2026.08</span></div>
+        <div class="section-num">02 — GAME ANALYSIS | <span class="section-date">2026.08</span></div>
         <h2>좀비고등학교 <span style="color:var(--text-faint); font-weight:400; font-size:0.55em;">Analysis &amp; Proposal</span></h2>
-        <div class="role">MDA 프레임워크 기반 게임 분석 + 콘텐츠·이벤트 기획 제안 · 개인 작업</div>
+        <div class="role">MDA 프레임워크 기반 게임 분석 + 콘텐츠와 이벤트 기획 제안, 개인 작업</div>
         <p class="section-lead">4~5년간 플레이해온 유저 관점에서 12년째 서비스 중인 라이브 게임을 MDA(Mechanics–Dynamics–Aesthetics) 프레임워크로 분해하고, 분석에서 도출한 문제를 실제로 푸는 신규 콘텐츠 2건을 기획서로 제안한 개인 작업입니다.</p>
         <div class="tags section-tags">
           <span class="tag">게임 분석</span>
@@ -843,16 +843,16 @@ a .ico{margin-left:5px}.btn .ico,.nav-pdf .ico,.side-dock .ico,.overview-yt .ico
 
       <div class="my-part">
         <div class="mp-label">MY PART</div>
-        <h3>게임 분석 · 콘텐츠 제안 — 개인 작업 전체</h3>
+        <h3>게임 분석, 콘텐츠 제안 — 개인 작업 전체</h3>
         <p>분석에서 끝내지 않고 제안까지 이어지도록 구성했습니다. 규칙에서 출발해 플레이 양상을 거쳐 재미에 도달하는 MDA 순서로 게임을 분해한 뒤, 그 과정에서 가장 약한 축으로 진단된 지점을 겨냥해 콘텐츠 기획서를 썼습니다. ‘무엇이 문제인가’와 ‘그래서 무엇을 만들 것인가’를 같은 근거 위에 올려두는 것이 목표였습니다.</p>
         <ul>
-          <li><b>재미의 축을 5개로 나눠 완성도 차이를 진단</b> — Expression·Fellowship은 광장이라는 공간에서 이미 강하게 발현되는 반면, 성장 시스템이 담당해야 할 Challenge는 ‘전투력 자체가 크게 오르지 않는’ 규칙 때문에 반복 파밍이 도전이 아닌 노동으로 체감될 여지가 있다고 봤습니다.</li>
-          <li><b>스킨이 전투력과 분리된 규칙이 만드는 문화를 추적</b> — 파워가 아닌 정체성 경쟁이 되고, 그 결과 광장에서 코디를 전시·구경하는 활동이 자생합니다. 원래 미니게임 공간으로도 설계된 광장이 전시 활동에 편중되는 현상까지 같은 규칙으로 설명했습니다.</li>
-          <li><b>리부트 시스템 심화 분석 — 의도는 타당, 보상 설계가 문제</b> 구작 노후화를 막고 장기 행동 동기를 확보하려는 시즌제·초기화 구조 자체는 합리적이라고 판단했습니다. 다만 보상을 성장 재화 한 축에만 의존하게 설계해 기존 유저의 참여 유인이 사라지고 매칭 풀이 무너진 것으로 봤고, 좋은 의도도 보상이 한 축에 몰리면 실패한다는 것을 사례로 정리했습니다.</li>
-          <li><b>제안 ① 단독 소탕전 — 파티 매칭 장벽과 엔드콘텐츠 편중을 한 번에</b> 파티 없이 혼자 도전하는 랭킹형 솔로 레이드입니다. 웨이브마다 공격·생존·유틸 중 버프 1개를 고르는 로그라이트 구조로 매번 다른 빌드가 나오게 하고, 난이도 3단계와 주간 갱신으로 반복 도전 동기를 만들었습니다.</li>
-          <li><b>제안 ② 광장 낚시터 &amp; 로비 꾸미기 — 피로도를 비전투 콘텐츠로 분산</b> 1회 10~15초의 저압박 루프로 코디·사진 활동 사이사이 즐길 거리를 채우고, 2021년 종료된 ‘커스텀룸’의 후속으로 ‘내 공간을 꾸미는’ 자기표현 축을 하나 더 만들어 반복되는 스킨 판매에 대한 피로를 우회하도록 설계했습니다.</li>
-          <li><b>제안서에 밸런싱·리스크·도입 순서까지 포함</b> — 신규 콘텐츠가 기존 파티 레이드의 대체재가 되지 않도록 보상 재화를 분리하고, 실패해도 부분 보상으로 이탈을 막고, 클리어 타임 랭킹인 만큼 어뷰징 방지 로직을 설계 단계에서 함께 고려했습니다. 확률형 요소는 관련 법령에 따른 사전 고지를 전제로 했고, 낚시 → 로비 꾸미기 → BM 연동의 3단계 도입 순서를 제안해 1단계만으로도 반응 검증이 가능하도록 했습니다.</li>
-          <li><b>매칭 범위 확대와 리부트–본섭 통합 매칭을 먼저 검토했습니다</b> — 범위를 넓혀도 이미 유저 풀이 얇아진 서비스라 절대 인구 자체가 부족해 매칭 성사율 개선에 한계가 있었고, 통합 매칭은 서버 간 재화·장비 격차로 인한 형평성 논란과 DB 통합의 기술 리스크가 컸습니다. 그래서 매칭을 요구하지 않는 방향으로 갔습니다.</li>
+          <li><b>재미의 축을 5개로 나눠 완성도 차이를 진단</b> — Expression, Fellowship은 광장이라는 공간에서 이미 강하게 발현되는 반면, 성장 시스템이 담당해야 할 Challenge는 ‘전투력 자체가 크게 오르지 않는’ 규칙 때문에 반복 파밍이 도전이 아닌 노동으로 체감될 여지가 있다고 봤습니다.</li>
+          <li><b>스킨이 전투력과 분리된 규칙이 만드는 문화를 추적</b> — 파워가 아닌 정체성 경쟁이 되고, 그 결과 광장에서 코디를 전시하고 구경하는 활동이 자생합니다. 원래 미니게임 공간으로도 설계된 광장이 전시 활동에 편중되는 현상까지 같은 규칙으로 설명했습니다.</li>
+          <li><b>리부트 시스템 심화 분석 — 의도는 타당, 보상 설계가 문제</b> 구작 노후화를 막고 장기 행동 동기를 확보하려는 시즌제와 초기화 구조 자체는 합리적이라고 판단했습니다. 다만 보상을 성장 재화 한 축에만 의존하게 설계해 기존 유저의 참여 유인이 사라지고 매칭 풀이 무너진 것으로 봤고, 좋은 의도도 보상이 한 축에 몰리면 실패한다는 것을 사례로 정리했습니다.</li>
+          <li><b>제안 ① 단독 소탕전 — 파티 매칭 장벽과 엔드콘텐츠 편중을 한 번에</b> 파티 없이 혼자 도전하는 랭킹형 솔로 레이드입니다. 웨이브마다 공격, 생존, 유틸 중 버프 1개를 고르는 로그라이트 구조로 매번 다른 빌드가 나오게 하고, 난이도 3단계와 주간 갱신으로 반복 도전 동기를 만들었습니다.</li>
+          <li><b>제안 ② 광장 낚시터 &amp; 로비 꾸미기 — 피로도를 비전투 콘텐츠로 분산</b> 1회 10~15초의 저압박 루프로 코디와 사진 활동 사이사이 즐길 거리를 채우고, 2021년 종료된 ‘커스텀룸’의 후속으로 ‘내 공간을 꾸미는’ 자기표현 축을 하나 더 만들어 반복되는 스킨 판매에 대한 피로를 우회하도록 설계했습니다.</li>
+          <li><b>제안서에 밸런싱, 리스크, 도입 순서까지 포함</b> — 신규 콘텐츠가 기존 파티 레이드의 대체재가 되지 않도록 보상 재화를 분리하고, 실패해도 부분 보상으로 이탈을 막고, 클리어 타임 랭킹인 만큼 어뷰징 방지 로직을 설계 단계에서 함께 고려했습니다. 확률형 요소는 관련 법령에 따른 사전 고지를 전제로 했고, 낚시 → 로비 꾸미기 → BM 연동의 3단계 도입 순서를 제안해 1단계만으로도 반응 검증이 가능하도록 했습니다.</li>
+          <li><b>매칭 범위 확대와 리부트–본섭 통합 매칭을 먼저 검토했습니다</b> — 범위를 넓혀도 이미 유저 풀이 얇아진 서비스라 절대 인구 자체가 부족해 매칭 성사율 개선에 한계가 있었고, 통합 매칭은 서버 간 재화와 장비 격차로 인한 형평성 논란과 DB 통합의 기술 리스크가 컸습니다. 그래서 매칭을 요구하지 않는 방향으로 갔습니다.</li>
         </ul>
       </div>
 
@@ -864,11 +864,11 @@ a .ico{margin-left:5px}.btn .ico,.nav-pdf .ico,.side-dock .ico,.overview-yt .ico
       <div class="gallery gallery-fit">
         <figure>
           <img src="../assets/zombiehigh/plaza_gathering.webp" alt="좀비고등학교 광장에서 유저들이 색을 맞춘 코스튬으로 줄지어 선 인게임 화면" loading="lazy">
-          <figcaption>인게임 — 광장에 모인 유저들. 스킨이 전투력과 분리돼 있어 코디를 맞춰 전시·촬영하는 활동이 자생한 장면</figcaption>
+          <figcaption>인게임 — 광장에 모인 유저들. 스킨이 전투력과 분리돼 있어 코디를 맞춰 전시하고 촬영하는 활동이 자생한 장면</figcaption>
         </figure>
         <figure>
           <img src="../assets/zombiehigh/reboot_rewards.webp" alt="좀비고등학교 리부트 아처 직업의 레벨 달성 보상 목록 화면" loading="lazy">
-          <figcaption>인게임 — 리부트 ‘아처’ 레벨 달성 보상. 스티커·장비 도안·강화 재료가 전부 해당 직업 전용으로 묶여 있습니다</figcaption>
+          <figcaption>인게임 — 리부트 ‘아처’ 레벨 달성 보상. 스티커, 장비 도안, 강화 재료가 전부 해당 직업 전용으로 묶여 있습니다</figcaption>
         </figure>
         <figure>
           <img src="../assets/zombiehigh/raid_difficulty.webp" alt="단독 소탕전 난이도 선택 화면 와이어프레임" loading="lazy">
@@ -898,7 +898,7 @@ a .ico{margin-left:5px}.btn .ico,.nav-pdf .ico,.side-dock .ico,.overview-yt .ico
       <div class="detail-list">
         <div class="detail-row">
           <dt>분석 대상</dt>
-          <dd>좀비고등학교 — 도트 그래픽 2D 액션 게임(어썸피스) · 2014년 출시 후 12년째 서비스 중인 라이브 서비스 게임</dd>
+          <dd>좀비고등학교 — 도트 그래픽 2D 액션 게임(어썸피스), 2014년 출시 후 12년째 서비스 중인 라이브 서비스 게임</dd>
         </div>
         <div class="detail-row">
           <dt>분석 방법</dt>
@@ -906,7 +906,7 @@ a .ico{margin-left:5px}.btn .ico,.nav-pdf .ico,.side-dock .ico,.overview-yt .ico
         </div>
         <div class="detail-row">
           <dt>제안 ① 단독 소탕전</dt>
-          <dd>파티 없이 도전하는 랭킹형 솔로 레이드 — 웨이브별 버프 선택(공격·생존·유틸)으로 매번 다른 빌드, 난이도 3단계 · 주간 갱신, 개인 기록 기반 랭킹보드</dd>
+          <dd>파티 없이 도전하는 랭킹형 솔로 레이드 — 웨이브별 버프 선택(공격, 생존, 유틸)으로 매번 다른 빌드, 난이도 3단계, 주간 갱신, 개인 기록 기반 랭킹보드</dd>
         </div>
         <div class="detail-row">
           <dt>제안 ② 광장 낚시터 &amp; 로비 꾸미기</dt>
@@ -914,7 +914,7 @@ a .ico{margin-left:5px}.btn .ico,.nav-pdf .ico,.side-dock .ico,.overview-yt .ico
         </div>
         <div class="detail-row">
           <dt>제안 유효성 검토</dt>
-          <dd>단독 소탕전이 실제로 문제를 푸는지 따로 따져봤습니다. 이 콘텐츠는 매칭 풀을 늘리지 않습니다 — 늘리는 것은 불가능합니다. 대신 파티 결성에 실패한 시간이 그대로 버려지는 것을 막습니다. 파티 레이드의 실질 참여 인원은 ‘동접 × 파티 결성 성공률’인데 단독 소탕전에는 이 곱셈 항이 없고, 주간 6회 × 5~10분으로 약 40분의 플레이타임이 파티가 안 잡히는 시간대에 몰려 소비될 것으로 봤습니다. 위 로비 캡처의 채널당 인원도 같은 문제의 단면입니다(한 시점·한 지역이므로 방향만 참고). 다만 가장 큰 위험은 이 콘텐츠가 보완재가 아니라 대체재가 되는 것이라, 도입 후 파티 레이드 참여자 수가 줄면 실패로 판단하도록 반증 조건을 먼저 정해뒀습니다. 실제 지표(DAU·매칭 대기시간)는 비공개라 절대 수치 검증은 불가능했고, 구조 비교와 반증 조건으로 갈음했습니다.</dd>
+          <dd>단독 소탕전이 실제로 문제를 푸는지 따로 따져봤습니다. 이 콘텐츠는 매칭 풀을 늘리지 않습니다 — 늘리는 것은 불가능합니다. 대신 파티 결성에 실패한 시간이 그대로 버려지는 것을 막습니다. 파티 레이드의 실질 참여 인원은 ‘동접 × 파티 결성 성공률’인데 단독 소탕전에는 이 곱셈 항이 없고, 주간 6회 × 5~10분으로 약 40분의 플레이타임이 파티가 안 잡히는 시간대에 몰려 소비될 것으로 봤습니다. 위 로비 캡처의 채널당 인원도 같은 문제의 단면입니다(한 시점과 한 지역이므로 방향만 참고). 다만 가장 큰 위험은 이 콘텐츠가 보완재가 아니라 대체재가 되는 것이라, 도입 후 파티 레이드 참여자 수가 줄면 실패로 판단하도록 반증 조건을 먼저 정해뒀습니다. 실제 지표(DAU, 매칭 대기시간)는 비공개라 절대 수치 검증은 불가능했고, 구조 비교와 반증 조건으로 갈음했습니다.</dd>
         </div>
         <div class="detail-row">
           <dt>산출물</dt>
@@ -997,7 +997,7 @@ a .ico{margin-left:5px}.btn .ico,.nav-pdf .ico,.side-dock .ico,.overview-yt .ico
 
 
 <script>
-/* 방문 통계 — 개인정보(IP·이름·이메일)는 저장하지 않습니다.
+/* 방문 통계 — 개인정보(IP, 이름, 이메일)는 저장하지 않습니다.
    끄려면 content.json 의 site.analytics 를 비우면 됩니다. */
 (function () {
   if (window.__pfStart) return;                    // 두 번 실려도 한 번만
@@ -1077,16 +1077,16 @@ a .ico{margin-left:5px}.btn .ico,.nav-pdf .ico,.side-dock .ico,.overview-yt .ico
     } catch (e) {}
     if (refHost === location.hostname) refHost = "";          // 사이트 안에서의 이동
 
-    var refType = !refHost ? (browser.indexOf("인앱") > -1 ? "메신저·SNS 링크" : "직접 방문")
+    var refType = !refHost ? (browser.indexOf("인앱") > -1 ? "메신저, SNS 링크" : "직접 방문")
       : /(^|\.)google\./.test(refHost) ? "구글 검색"
       : /naver\./.test(refHost) ? "네이버"
-      : /daum\.|kakao|kko\./.test(refHost) ? "다음·카카오"
+      : /daum\.|kakao|kko\./.test(refHost) ? "다음과 카카오"
       : /bing\.|duckduckgo|yandex|yahoo/.test(refHost) ? "기타 검색엔진"
       : /linkedin/.test(refHost) ? "링크드인"
       : /facebook|instagram|threads|t\.co$|twitter|x\.com|discord|reddit/.test(refHost) ? "SNS"
       : /jobkorea|saramin|wanted|jumpit|programmers|rocketpunch|catch\.|incruit|albamon/.test(refHost) ? "채용 사이트"
       : /github/.test(refHost) ? "GitHub"
-      : /mail\.|outlook|gmail|notion/.test(refHost) ? "메일·문서 링크"
+      : /mail\.|outlook|gmail|notion/.test(refHost) ? "메일과 문서 링크"
       : "기타 사이트";
 
     var tz = "";

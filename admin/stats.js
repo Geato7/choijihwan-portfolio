@@ -158,7 +158,7 @@ service cloud.firestore {
                     && request.resource.data.secs is int
                     && request.resource.data.secs <= 3600;
 
-      // 읽기·삭제는 아래 적힌 사람만. 쉼표로 계정을 더 넣을 수 있다.
+      // 읽기와 삭제는 아래 적힌 사람만. 쉼표로 계정을 더 넣을 수 있다.
       allow read, delete: if coll.matches('visits.*')
                           && request.auth != null
                           && request.auth.token.email in ['__EMAIL__'];
@@ -412,7 +412,7 @@ export function mountStats({ pane, getContent, isDirty, save }) {
         ? $$("div", { class: "rank" }, pairs.slice(0, 10).map(([lbl, n]) =>
             $$("div", { class: "r" },
               $$("div", { class: "lbl" }, lbl || "(없음)"),
-              $$("div", { class: "n" }, n.toLocaleString() + " · " + Math.round(n / total * 100) + "%"),
+              $$("div", { class: "n" }, n.toLocaleString() + " | " + Math.round(n / total * 100) + "%"),
               $$("div", { class: "track" }, $$("div", { class: "fill", style: `width:${n / max * 100}%` })))))
         : $$("div", { class: "st-empty" }, "기록이 없습니다"));
   }
@@ -590,12 +590,12 @@ export function mountStats({ pane, getContent, isDirty, save }) {
 
     const bar = $$("div", { class: "st-bar" },
       $$("div", { class: "grow", style: "font-size:13px; color:var(--dim)" },
-        `${rangeLabel} · ${rows.length.toLocaleString()}건`
-        + (hiddenMineCount() ? ` · 내 방문 ${hiddenMineCount().toLocaleString()}건 숨김` : "")
-        + ` · ${ctx.user.email}`),
+        `${rangeLabel} | ${rows.length.toLocaleString()}건`
+        + (hiddenMineCount() ? ` | 내 방문 ${hiddenMineCount().toLocaleString()}건 숨김` : "")
+        + ` | ${ctx.user.email}`),
       sites.length > 1 ? sitePick : null,
       seg,
-      $$("label", { class: "st-check", title: "이 브라우저의 방문을 내 것으로 표시합니다. 앞으로도 안 잡히고, 이미 쌓인 내 방문도 표에서 숨깁니다. 폰·다른 브라우저에서도 한 번씩 켜 두세요." }, ownerCb, "내 방문 제외"),
+      $$("label", { class: "st-check", title: "이 브라우저의 방문을 내 것으로 표시합니다. 앞으로도 안 잡히고, 이미 쌓인 내 방문도 표에서 숨깁니다. 폰과 다른 브라우저에서도 한 번씩 켜 두세요." }, ownerCb, "내 방문 제외"),
       $$("button", { class: "btn btn-sm", onclick: refresh }, "새로고침"),
       $$("button", { class: "btn btn-sm", onclick: purge, title: "180일 지난 기록 삭제" }, "오래된 기록 정리"),
       $$("button", { class: "btn btn-sm", onclick: () => downloadCsv(rows) }, "CSV"),
@@ -663,7 +663,7 @@ export function mountStats({ pane, getContent, isDirty, save }) {
     const ss = sessions(dayRows, agg);
     const visitors = $$("div", { class: "st-card" },
       $$("h3", {}, `${state.day || "—"} 접속자`,
-        $$("span", { class: "note" }, `${ss.length}명(세션) · 조회 ${dayRows.length}회`)),
+        $$("span", { class: "note" }, `${ss.length}명(세션) | 조회 ${dayRows.length}회`)),
       $$("div", { style: "overflow-x:auto" },
         $$("table", { class: "st" },
           $$("thead", {}, $$("tr", {},
@@ -677,7 +677,7 @@ export function mountStats({ pane, getContent, isDirty, save }) {
                 ? $$("span", { class: "tag new" }, "첫 방문")
                 : $$("span", { class: "tag re" }, `재방문 ${s.visitNo}일째`)),
               $$("td", {}, s.refType, s.refHost ? $$("div", { style: "font-size:11px; color:var(--faint)" }, s.refHost) : null),
-              $$("td", {}, `${s.device} · ${s.os}`, $$("div", { style: "font-size:11px; color:var(--faint)" }, s.browser)),
+              $$("td", {}, `${s.device} | ${s.os}`, $$("div", { style: "font-size:11px; color:var(--faint)" }, s.browser)),
               $$("td", {}, s.region),
               $$("td", { class: "num" }, dur(s.secs)),
               $$("td", {}, s.views.size

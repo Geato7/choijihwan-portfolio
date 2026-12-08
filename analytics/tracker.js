@@ -1,4 +1,4 @@
-/* 방문 통계 수집기 v2 — 개인정보(IP·이름·이메일)를 저장하지 않습니다.
+/* 방문 통계 수집기 v2 — 개인정보(IP, 이름, 이메일)를 저장하지 않습니다.
    붙이는 법:
    <script src="…/analytics/tracker.js"
            data-project="파이어베이스_프로젝트ID"
@@ -84,16 +84,16 @@
     } catch (e) {}
     if (refHost === location.hostname) refHost = "";          // 사이트 안에서의 이동
 
-    var refType = !refHost ? (browser.indexOf("인앱") > -1 ? "메신저·SNS 링크" : "직접 방문")
+    var refType = !refHost ? (browser.indexOf("인앱") > -1 ? "메신저, SNS 링크" : "직접 방문")
       : /(^|\.)google\./.test(refHost) ? "구글 검색"
       : /naver\./.test(refHost) ? "네이버"
-      : /daum\.|kakao|kko\./.test(refHost) ? "다음·카카오"
+      : /daum\.|kakao|kko\./.test(refHost) ? "다음과 카카오"
       : /bing\.|duckduckgo|yandex|yahoo/.test(refHost) ? "기타 검색엔진"
       : /linkedin/.test(refHost) ? "링크드인"
       : /facebook|instagram|threads|t\.co$|twitter|x\.com|discord|reddit/.test(refHost) ? "SNS"
       : /jobkorea|saramin|wanted|jumpit|programmers|rocketpunch|catch\.|incruit|albamon/.test(refHost) ? "채용 사이트"
       : /github/.test(refHost) ? "GitHub"
-      : /mail\.|outlook|gmail|notion/.test(refHost) ? "메일·문서 링크"
+      : /mail\.|outlook|gmail|notion/.test(refHost) ? "메일과 문서 링크"
       : "기타 사이트";
 
     var tz = "";
