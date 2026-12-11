@@ -63,8 +63,78 @@ export function gameCss() {
     padding:9px 14px 12px; font-size:11.5px; color:#6d7482; line-height:1.7;
     border-top:1px solid #262a33;
   }
+  /* ---------- CTA 옆 작은 오락실 기계 (인라인 SVG, currentColor 로 테마 따라감) ---------- */
+  .arcade-cab{flex:0 0 auto; color:var(--text-faint); align-self:flex-start;}
+  .arcade-cab svg{display:block; width:52px; height:auto;}
+  .play-cta-text{display:flex; flex-direction:column; gap:9px; min-width:0;}
+  .play-cta:hover .arcade-cab{color:var(--text-dim);}
+
+  /* ---------- 모달을 오락실 기계 틀로 ---------- */
+  /* 상단 마퀴(간판) — 글자에 은은한 발광으로 네온 간판 느낌만 준다(색은 흑백 유지) */
+  .cab-marquee{
+    display:flex; align-items:baseline; justify-content:center; gap:12px;
+    padding:11px 14px; background:linear-gradient(#1c212b,#11141b);
+    border-bottom:1px solid #2b3240;
+  }
+  .cab-marquee b{
+    font-size:17px; font-weight:800; letter-spacing:.36em; color:#f2f4f8;
+    padding-left:.36em; text-shadow:0 0 10px rgba(255,255,255,.28);
+  }
+  .cab-marquee .mq-sub{font-size:9px; letter-spacing:.34em; color:#79808e;}
+  /* 화면 베젤 — 두꺼운 플라스틱 틀 + 안쪽 그림자로 브라운관 느낌 */
+  .cab-screen{
+    position:relative; margin:12px; padding:10px; border-radius:12px;
+    background:#05070b; border:1px solid #20242d;
+    box-shadow:inset 0 0 0 3px #0b0e13, inset 0 0 24px rgba(0,0,0,.85);
+  }
+  .cab-screen .game-screen{border-radius:5px;}
+  /* 주사선(스캔라인) — 브라운관 가로줄. 화면 위에만 덮고 클릭은 통과시킨다 */
+  .cab-scan{
+    position:absolute; inset:10px; border-radius:5px; pointer-events:none;
+    background:repeating-linear-gradient(to bottom,
+      rgba(0,0,0,0) 0 2px, rgba(0,0,0,.16) 2px 3px);
+  }
+  /* 하단 조작 데크 — 동전 투입구와 1P 표시로 기계 앞판 느낌 */
+  .cab-deck{
+    display:flex; align-items:center; gap:11px;
+    padding:10px 16px; border-top:1px solid #262a33;
+    background:linear-gradient(#141821,#0f121a);
+  }
+  .cab-deck .coin{
+    width:17px; height:5px; border-radius:2px; background:#2a2f3a;
+    box-shadow:inset 0 0 0 1px #3a4150;
+  }
+  .cab-deck .deck-label{font-size:10px; letter-spacing:.32em; color:#8891a2;}
+  .cab-deck .deck-1p{margin-left:auto; font-size:10px; letter-spacing:.2em; color:#79808e;}
+
   @media (hover:none), (max-width:700px){ .game-pad{display:grid;} }
-  @media (max-width:520px){ .play-cta{gap:11px;} }`;
+  @media (max-width:520px){
+    .play-cta{gap:11px;}
+    .cab-marquee b{font-size:15px; letter-spacing:.28em;}
+  }`;
+}
+
+// CTA 옆 작은 오락실 기계 — 문방구 앞에 서 있던 그 세로형 기계. 선 그림 한 장이라
+// currentColor 로 그려서 라이트/다크 어느 쪽이든 글자색을 그대로 따라간다.
+function cabinetSvg() {
+  return `<svg viewBox="0 0 48 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" role="img" aria-label="오락실 기계">
+    <rect x="7" y="2" width="34" height="9" rx="1.5"/>
+    <line x1="13" y1="6.5" x2="35" y2="6.5" stroke-width="1.5" opacity=".45"/>
+    <rect x="5" y="13" width="38" height="26" rx="1.5"/>
+    <rect x="9" y="17" width="30" height="18" fill="currentColor" fill-opacity=".14"/>
+    <line x1="10" y1="21" x2="38" y2="21" stroke-width="1" opacity=".35"/>
+    <line x1="10" y1="25" x2="38" y2="25" stroke-width="1" opacity=".35"/>
+    <line x1="10" y1="29" x2="38" y2="29" stroke-width="1" opacity=".35"/>
+    <path d="M5 41 H43 L41 50 H7 Z" fill="currentColor" fill-opacity=".06"/>
+    <line x1="16" y1="45.5" x2="16" y2="41.5"/>
+    <circle cx="16" cy="46" r="2" fill="currentColor" stroke="none"/>
+    <circle cx="31" cy="46.5" r="1.7"/>
+    <circle cx="36" cy="46.5" r="1.7"/>
+    <rect x="8" y="51" width="32" height="28" rx="1.5"/>
+    <rect x="20" y="56" width="8" height="2" rx="1" fill="currentColor" stroke="none" opacity=".55"/>
+    <line x1="9" y1="79" x2="9" y2="82"/>
+    <line x1="39" y1="79" x2="39" y2="82"/>
+  </svg>`;
 }
 
 export function gameMarkup(site) {
@@ -73,18 +143,27 @@ export function gameMarkup(site) {
   const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   return {
     cta: `      <div class="play-cta">
-        <button type="button" class="btn btn-outline" id="gameOpen"><span class="pad" aria-hidden="true"></span>${esc(label)}</button>
-        <span class="play-note">${esc(note)}</span>
+        <span class="arcade-cab" aria-hidden="true">${cabinetSvg()}</span>
+        <div class="play-cta-text">
+          <button type="button" class="btn btn-outline" id="gameOpen"><span class="pad" aria-hidden="true"></span>${esc(label)}</button>
+          <span class="play-note">${esc(note)}</span>
+        </div>
       </div>`,
     modal: `<div class="game-modal" id="gameModal" role="dialog" aria-modal="true" aria-label="미니게임 너구리">
-  <div class="game-box">
+  <div class="game-box cab">
+    <div class="cab-marquee"><b>너구리</b><span class="mq-sub">ARCADE</span></div>
     <div class="game-top">
-      <b>너구리</b>
       <span class="sub">오락실 오마주, 직접 구현</span>
       <button type="button" id="gameSound" aria-label="소리 켜기 / 끄기">소리 ON</button>
       <button type="button" id="gameClose" aria-label="닫기">닫기 ✕</button>
     </div>
-    <canvas class="game-screen" id="gameCanvas" width="320" height="224" aria-label="게임 화면"></canvas>
+    <div class="cab-screen">
+      <canvas class="game-screen" id="gameCanvas" width="320" height="224" aria-label="게임 화면"></canvas>
+      <span class="cab-scan" aria-hidden="true"></span>
+    </div>
+    <div class="cab-deck" aria-hidden="true">
+      <span class="coin"></span><span class="deck-label">INSERT COIN</span><span class="deck-1p">1P</span>
+    </div>
     <div class="game-pad">
       <button class="sp" type="button" tabindex="-1"></button>
       <button type="button" data-k="up" aria-label="위">▲</button>
