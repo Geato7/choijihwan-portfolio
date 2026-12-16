@@ -1,4 +1,4 @@
-// tools/resume/resume.html 을 files/최지환_가로이력서.pdf 로 인쇄합니다.
+// tools/resume/resume.html(범용본)을 files/최지환_가로이력서.pdf 로 인쇄합니다. 에피드게임즈 제출본은 resume-epidgames.html.
 // 사용: node tools/resume/build-resume.mjs   (Chrome 또는 Edge 필요, 웹 폰트를 받으려면 인터넷 연결 필요)
 // 출력은 약 15MB입니다. 2.5MB로 줄이려면 PyMuPDF로 이미지를 다시 압축합니다:
 //   python -c "import pymupdf,sys;d=pymupdf.open(sys.argv[1]);d.rewrite_images(dpi_threshold=200,dpi_target=170,quality=82);d.save(sys.argv[2],garbage=4,deflate=True)" in.pdf out.pdf
